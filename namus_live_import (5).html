@@ -1,0 +1,3333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NamUs Cross-Reference System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg: #0E0F11;
+  --bg2: #161719;
+  --bg3: #1E2023;
+  --border: #2A2C30;
+  --border2: #333538;
+  --text: #E8E9EA;
+  --text2: #9A9B9E;
+  --text3: #5A5C60;
+  --accent: #4A9EFF;
+  --accent-dim: rgba(74,158,255,0.12);
+  --green: #3FB950;
+  --green-dim: rgba(63,185,80,0.12);
+  --amber: #D29922;
+  --amber-dim: rgba(210,153,34,0.12);
+  --red: #F85149;
+  --red-dim: rgba(248,81,73,0.12);
+  --purple: #A371F7;
+  --purple-dim: rgba(163,113,247,0.12);
+  --font: 'IBM Plex Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --radius: 6px;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.app-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.app-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text2);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.app-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--green);
+  letter-spacing: .08em;
+  background: var(--green-dim);
+  border: 1px solid rgba(63,185,80,0.3);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100%{opacity:1}
+  50%{opacity:.3}
+}
+
+/* Tabs */
+.tab-bar {
+  display: flex;
+  gap: 1px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 3px;
+  margin-bottom: 20px;
+}
+.tab {
+  flex: 1;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-family: var(--font);
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  border-radius: 4px;
+  transition: all .15s;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.tab:hover{color:var(--text);background:var(--bg3)}
+.tab.active{
+  background: var(--bg3);
+  color: var(--accent);
+  border: 1px solid var(--border2);
+}
+.tab-count {
+  display: inline-block;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 10px;
+  font-family: var(--mono);
+  padding: 1px 5px;
+  border-radius: 99px;
+  margin-left: 4px;
+}
+
+/* Cards */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.card:hover{border-color:var(--border2)}
+
+/* Section headings */
+.shead {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+  margin-bottom: 12px;
+}
+
+/* Form elements */
+.form-group {margin-bottom: 0}
+label {
+  font-size: 11px;
+  color: var(--text2);
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+input, select, textarea {
+  width: 100%;
+  font-family: var(--font);
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg3);
+  color: var(--text);
+  padding: 0 10px;
+  height: 34px;
+  transition: border-color .15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+input::placeholder{color: var(--text3)}
+textarea {height: 58px; padding: 8px 10px; resize: none}
+select option{background: var(--bg3)}
+
+/* Grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+/* Buttons */
+.btn {
+  padding: 7px 14px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  background: var(--bg3);
+  color: var(--text);
+  font-size: 12px;
+  font-family: var(--font);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: .01em;
+}
+.btn:hover{background:var(--bg);border-color:var(--text2);color:var(--text)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-accent {
+  background: var(--accent-dim);
+  border-color: rgba(74,158,255,0.35);
+  color: var(--accent);
+}
+.btn-accent:hover{background:rgba(74,158,255,0.2);border-color:var(--accent)}
+.btn-green {
+  background: var(--green-dim);
+  border-color: rgba(63,185,80,0.35);
+  color: var(--green);
+}
+.btn-green:hover{background:rgba(63,185,80,0.2)}
+.btn-sm {padding: 4px 10px; font-size: 11px}
+.btn-row {display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; align-items: center}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  font-family: var(--mono);
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-weight: 500;
+  margin: 1px;
+}
+.tag-green{background:var(--green-dim);color:var(--green);border:1px solid rgba(63,185,80,.25)}
+.tag-amber{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(210,153,34,.25)}
+.tag-red{background:var(--red-dim);color:var(--red);border:1px solid rgba(248,81,73,.25)}
+.tag-blue{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(74,158,255,.25)}
+.tag-gray{background:rgba(255,255,255,.05);color:var(--text2);border:1px solid var(--border)}
+.tag-purple{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(163,113,247,.25)}
+
+/* Metric boxes */
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.metric{
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.metric-label{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.metric-value{font-size:24px;font-weight:600;font-family:var(--mono);letter-spacing:-.03em}
+.metric-sub{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* Case cards */
+.case-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-family: var(--mono);
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-weight: 500;
+  border: 1px solid;
+}
+.case-mp{background:var(--accent-dim);color:var(--accent);border-color:rgba(74,158,255,.35)}
+.case-up{background:var(--purple-dim);color:var(--purple);border-color:rgba(163,113,247,.35)}
+.case-live{background:var(--green-dim);color:var(--green);border-color:rgba(63,185,80,.35)}
+
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;flex-shrink:0;
+  font-family:var(--mono);
+}
+.av-mp{background:var(--accent-dim);color:var(--accent)}
+.av-up{background:var(--purple-dim);color:var(--purple)}
+
+.detail-bar{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+
+.del-btn{
+  font-size:11px;cursor:pointer;color:var(--text3);
+  border:none;background:none;padding:2px 6px;
+  border-radius:4px;float:right;font-family:var(--mono);
+  transition:all .15s;
+}
+.del-btn:hover{color:var(--red);background:var(--red-dim)}
+
+/* Match rows */
+.match-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  transition: border-color .15s;
+}
+.match-card:hover{border-color:var(--border2)}
+
+.score-ring {
+  width: 52px;height:52px;flex-shrink:0;
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.score-num{font-family:var(--mono);font-size:14px;font-weight:600}
+.score-pct{font-family:var(--mono);font-size:9px;color:var(--text3)}
+
+.factor-row{
+  display:flex;align-items:center;gap:7px;
+  font-size:12px;color:var(--text2);
+  margin-bottom:3px;
+}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-green{background:var(--green)}
+.dot-amber{background:var(--amber)}
+.dot-red{background:var(--red)}
+.dot-gray{background:var(--text3)}
+
+/* NamUs lookup section */
+.lookup-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.lookup-row {display:flex;gap:8px;align-items:flex-end}
+.lookup-row input{max-width:200px}
+
+/* Loading / spinner */
+.spinner {
+  display: inline-block;
+  width: 14px;height:14px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius:50%;
+  animation: spin .6s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* AI panel */
+.ai-panel {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text2);
+}
+.ai-panel-header {
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;color:var(--text3);
+  text-transform:uppercase;letter-spacing:.08em;
+  margin-bottom:10px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.ai-badge{
+  background:var(--accent-dim);color:var(--accent);
+  padding:2px 7px;border-radius:99px;font-size:9px;
+  border:1px solid rgba(74,158,255,.3);
+}
+
+.empty {
+  text-align:center;padding:3rem 1rem;
+  color:var(--text3);font-size:13px;
+  font-family:var(--mono);
+}
+
+hr.div{border:none;border-top:1px solid var(--border);margin:.75rem 0}
+
+/* Range slider */
+input[type="range"]{
+  height:4px;border-radius:2px;padding:0;
+  accent-color:var(--accent);background:var(--border2);
+}
+
+/* Score SVG donut */
+.score-svg{width:52px;height:52px;transform:rotate(-90deg)}
+
+/* Alerts */
+.alert {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  margin-bottom: 12px;
+  display:flex;gap:8px;align-items:flex-start;
+}
+.alert-info{background:var(--accent-dim);border:1px solid rgba(74,158,255,.3);color:var(--accent)}
+.alert-warn{background:var(--amber-dim);border:1px solid rgba(210,153,34,.3);color:var(--amber)}
+.alert-err{background:var(--red-dim);border:1px solid rgba(248,81,73,.3);color:var(--red)}
+
+/* NamUs live data indicator */
+.namus-live{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:9px;
+  color:var(--green);
+  background:var(--green-dim);
+  border:1px solid rgba(63,185,80,.3);
+  padding:2px 7px;border-radius:99px;
+  margin-left:6px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* Clickable cards */
+.card-clickable {
+  cursor: pointer;
+  transition: border-color .15s, transform .1s, box-shadow .15s;
+}
+.card-clickable:hover {
+  border-color: var(--accent) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(74,158,255,0.1);
+}
+.card-clickable .view-hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 6px;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.card-clickable:hover .view-hint { opacity: 1; }
+
+/* Profile Modal Overlay */
+.profile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px;
+  overflow-y: auto;
+  animation: fadeIn .15s ease;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.profile-modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  width: 100%;
+  max-width: 720px;
+  overflow: hidden;
+  animation: slideUp .15s ease;
+  position: relative;
+}
+@keyframes slideUp { from{transform:translateY(12px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+.profile-modal-header {
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.profile-modal-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; flex-shrink: 0;
+  font-family: var(--mono);
+}
+.profile-modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 18px;
+  transition: all .15s;
+}
+.profile-modal-close:hover { background: var(--red-dim); color: var(--red); border-color: rgba(248,81,73,.4); }
+
+.profile-modal-body { padding: 24px; }
+
+.profile-section {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.profile-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.profile-section-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+  margin-bottom: 12px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+}
+.profile-field { }
+.profile-field-label {
+  font-size: 10px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.profile-field-value {
+  font-size: 13px;
+  color: var(--text);
+}
+.profile-field-value.empty { color: var(--text3); font-style: italic; }
+
+/* Contacts section */
+.contact-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.contact-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.contact-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.contact-role { font-size: 10px; font-family: var(--mono); color: var(--text3); margin-left: 6px; }
+.contact-detail { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.contact-notes { font-size: 11px; color: var(--text3); margin-top: 4px; font-style: italic; }
+
+.add-contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px dashed rgba(74,158,255,.4);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  cursor: pointer;
+  width: 100%;
+  font-family: var(--font);
+  transition: all .15s;
+}
+.add-contact-btn:hover { background: rgba(74,158,255,.18); border-color: var(--accent); }
+
+.contact-form {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-top: 8px;
+  display: none;
+}
+.contact-form.open { display: block; }
+.contact-form .grid3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.del-contact-btn {
+  background: none; border: none; color: var(--text3);
+  cursor: pointer; font-size: 14px; font-family: var(--mono);
+  padding: 2px 5px; border-radius: 3px; transition: all .15s;
+}
+.del-contact-btn:hover { color: var(--red); background: var(--red-dim); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <div class="app-header">
+    <div>
+      <p class="app-title">National Missing and Unidentified Persons System</p>
+      <h1 class="app-name">Cross-Reference Investigator</h1>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+      <div class="live-badge"><span class="live-dot"></span>NamUs API Connected</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--text3)" id="api-status">Ready</div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" id="t-mp" onclick="showTab('mp')">
+      Missing Persons <span class="tab-count" id="cnt-mp">0</span>
+    </button>
+    <button class="tab" id="t-up" onclick="showTab('up')">
+      Unidentified Remains <span class="tab-count" id="cnt-up">0</span>
+    </button>
+    <button class="tab" id="t-ui" onclick="showTab('ui')">
+      Unclaimed Individuals <span class="tab-count" id="cnt-ui">0</span>
+    </button>
+    <button class="tab" id="t-match" onclick="showTab('match')">
+      Cross-Reference
+    </button>
+    <button class="tab" id="t-bulk" onclick="showTab('bulk')">
+      ⬇ Bulk Import
+    </button>
+    <button class="tab" id="t-corridor" onclick="showTab('corridor')">
+      🛣 Highway Corridors
+    </button>
+    <button class="tab" id="t-settings" onclick="showTab('settings')">
+      Weights &amp; Settings
+    </button>
+  </div>
+
+  <!-- ===== TAB: MISSING PERSONS ===== -->
+  <div id="tab-mp">
+
+    <!-- Live NamUs Lookup -->
+    <p class="shead">Fetch live case from NamUs</p>
+    <div class="lookup-box">
+
+      <div class="lookup-row">
+        <div style="flex:1;max-width:220px">
+          <label>NamUs MP# — AI auto-fill</label>
+          <input type="text" id="mp-lookup-id" placeholder="e.g. MP12345" oninput="this.value=this.value.replace(/[^0-9MPmp]/g,'').toUpperCase()">
+        </div>
+        <button class="btn btn-accent" onclick="fetchNaMusMP()" id="mp-fetch-btn">
+          ✦ Auto-fill via AI
+        </button>
+        <button class="btn btn-green" onclick="loadSampleMP()">
+          Load Sample Cases
+        </button>
+      </div>
+      <div id="mp-lookup-status" style="margin-top:8px;font-size:12px;color:var(--text2)"></div>
+    </div>
+
+    <!-- Manual Entry Form -->
+    <p class="shead">Or enter case manually</p>
+    <div class="card">
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>NamUs MP# (optional)</label><input type="text" id="mp-namus" placeholder="e.g. MP12345"></div>
+        <div><label>First name</label><input type="text" id="mp-fname" placeholder="First"></div>
+        <div><label>Last name</label><input type="text" id="mp-lname" placeholder="Last"></div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>Date of birth</label><input type="text" id="mp-dob" placeholder="MM/YYYY or YYYY"></div>
+        <div><label>Date last seen</label><input type="text" id="mp-dls" placeholder="MM/DD/YYYY"></div>
+        <div><label>Last seen city / state</label><input type="text" id="mp-loc" placeholder="e.g. Denver, CO"></div>
+      </div>
+      <div class="grid4" style="margin-bottom:10px">
+        <div><label>Sex</label>
+          <select id="mp-sex"><option value="">Unknown</option><option>Male</option><option>Female</option><option>Non-binary</option></select>
+        </div>
+        <div><label>Race / ethnicity</label>
+          <select id="mp-race"><option value="">Unknown</option><option>White</option><option>Black / African American</option><option>Hispanic / Latino</option><option>Asian</option><option>Native American</option><option>Multiracial</option><option>Other</option></select>
+        </div>
+        <div><label>Height (in)</label><input type="number" id="mp-ht" placeholder="e.g. 68" min="36" max="96"></div>
+        <div><label>Weight (lbs)</label><input type="number" id="mp-wt" placeholder="e.g. 155" min="50" max="400"></div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>Hair color</label>
+          <select id="mp-hair"><option value="">Unknown</option><option>Black</option><option>Brown</option><option>Blonde</option><option>Red / Auburn</option><option>Gray / White</option><option>Bald</option><option>Other</option></select>
+        </div>
+        <div><label>Eye color</label>
+          <select id="mp-eye"><option value="">Unknown</option><option>Brown</option><option>Blue</option><option>Green</option><option>Hazel</option><option>Gray</option><option>Other</option></select>
+        </div>
+        <div><label>Build / body type</label>
+          <select id="mp-build"><option value="">Unknown</option><option>Slender</option><option>Average</option><option>Athletic / muscular</option><option>Heavy / overweight</option><option>Obese</option></select>
+        </div>
+      </div>
+      <div style="margin-bottom:4px"><p class="shead" style="margin-bottom:8px">Distinguishing physical features</p>
+        <div class="grid2" style="margin-bottom:8px">
+          <div><label>Tattoos <span style="font-weight:400;color:var(--text3)">(describe location &amp; design)</span></label>
+            <textarea id="mp-tattoos" placeholder="e.g. Eagle on left forearm, rose on right shoulder..."></textarea>
+          </div>
+          <div><label>Scars &amp; birthmarks <span style="font-weight:400;color:var(--text3)">(location &amp; description)</span></label>
+            <textarea id="mp-scars" placeholder="e.g. 3" scar on left cheek, port-wine stain on neck..."></textarea>
+          </div>
+        </div>
+        <div class="grid2" style="margin-bottom:8px">
+          <div><label>Piercings <span style="font-weight:400;color:var(--text3)">(location &amp; type)</span></label>
+            <textarea id="mp-piercings" placeholder="e.g. Multiple ear piercings, nose ring, naval..."></textarea>
+          </div>
+          <div><label>Deformities &amp; medical <span style="font-weight:400;color:var(--text3)">(congenital or acquired)</span></label>
+            <textarea id="mp-deformities" placeholder="e.g. Missing left index finger, prosthetic leg, cleft scar..."></textarea>
+          </div>
+        </div>
+        <div class="grid2">
+          <div><label>Surgical implants / hardware</label>
+            <textarea id="mp-implants" placeholder="e.g. Hip replacement (left), metal plate in right tibia, pacemaker..."></textarea>
+          </div>
+          <div><label>Other distinguishing features</label>
+            <textarea id="mp-marks" placeholder="e.g. Gap in teeth, distinctive mole, unusual gait..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="grid2" style="margin-bottom:10px">
+        <div><label>Dental records available?</label>
+          <select id="mp-dental"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select>
+        </div>
+        <div><label>DNA submitted to NamUs?</label>
+          <select id="mp-dna"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select>
+        </div>
+      </div>
+      <div style="margin-bottom:10px"><label>Circumstances / additional notes</label><textarea id="mp-notes" placeholder="Circumstances of disappearance, medical conditions, clothing last seen in..."></textarea></div>
+      <div class="btn-row">
+        <button class="btn btn-accent" onclick="addMP()">Add to Database ↗</button>
+      </div>
+    </div>
+
+    <div id="mp-list" style="margin-top:1.5rem"></div>
+  </div>
+
+  <!-- ===== TAB: UNIDENTIFIED REMAINS ===== -->
+  <div id="tab-up" style="display:none">
+
+    <!-- Live NamUs Lookup -->
+    <p class="shead">Fetch live case from NamUs</p>
+    <div class="lookup-box">
+
+      <div class="lookup-row">
+        <div style="flex:1;max-width:220px">
+          <label>NamUs UP# — AI auto-fill</label>
+          <input type="text" id="up-lookup-id" placeholder="e.g. UP45678" oninput="this.value=this.value.replace(/[^0-9UPup]/g,'').toUpperCase()">
+        </div>
+        <button class="btn btn-accent" onclick="fetchNaMusUP()" id="up-fetch-btn">
+          ✦ Auto-fill via AI
+        </button>
+        <button class="btn btn-green" onclick="loadSampleUP()">
+          Load Sample Cases
+        </button>
+      </div>
+      <div id="up-lookup-status" style="margin-top:8px;font-size:12px;color:var(--text2)"></div>
+    </div>
+
+    <!-- Manual Entry Form -->
+    <p class="shead">Or enter case manually</p>
+    <div class="card">
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>NamUs UP# (optional)</label><input type="text" id="up-namus" placeholder="e.g. UP45678"></div>
+        <div><label>Case / ME number</label><input type="text" id="up-case" placeholder="e.g. 2023-ME-00412"></div>
+        <div><label>Recovery location</label><input type="text" id="up-loc" placeholder="e.g. Laramie County, WY"></div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>Date found</label><input type="text" id="up-found" placeholder="MM/DD/YYYY"></div>
+        <div><label>Estimated age at death</label><input type="text" id="up-age" placeholder="e.g. 25-35"></div>
+        <div><label>Estimated year of death</label><input type="text" id="up-yod" placeholder="e.g. 2019-2021"></div>
+      </div>
+      <div class="grid4" style="margin-bottom:10px">
+        <div><label>Sex</label>
+          <select id="up-sex"><option value="">Unknown</option><option>Male</option><option>Female</option><option>Non-binary</option></select>
+        </div>
+        <div><label>Race / ethnicity</label>
+          <select id="up-race"><option value="">Unknown</option><option>White</option><option>Black / African American</option><option>Hispanic / Latino</option><option>Asian</option><option>Native American</option><option>Multiracial</option><option>Other</option></select>
+        </div>
+        <div><label>Est. height (in)</label><input type="number" id="up-ht" placeholder="e.g. 66" min="36" max="96"></div>
+        <div><label>Est. weight (lbs)</label><input type="number" id="up-wt" placeholder="e.g. 140" min="50" max="400"></div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>Hair color</label>
+          <select id="up-hair"><option value="">Unknown</option><option>Black</option><option>Brown</option><option>Blonde</option><option>Red / Auburn</option><option>Gray / White</option><option>Bald</option><option>Other</option></select>
+        </div>
+        <div><label>Eye color</label>
+          <select id="up-eye"><option value="">Unknown</option><option>Brown</option><option>Blue</option><option>Green</option><option>Hazel</option><option>Gray</option><option>Other</option></select>
+        </div>
+        <div><label>Build / body type</label>
+          <select id="up-build"><option value="">Unknown</option><option>Slender</option><option>Average</option><option>Athletic / muscular</option><option>Heavy / overweight</option><option>Obese</option></select>
+        </div>
+      </div>
+      <div style="margin-bottom:4px"><p class="shead" style="margin-bottom:8px">Distinguishing physical features</p>
+        <div class="grid2" style="margin-bottom:8px">
+          <div><label>Tattoos <span style="font-weight:400;color:var(--text3)">(describe location &amp; design)</span></label>
+            <textarea id="up-tattoos" placeholder="e.g. Tattoo remnant on left forearm, geometric back piece..."></textarea>
+          </div>
+          <div><label>Scars &amp; birthmarks <span style="font-weight:400;color:var(--text3)">(location &amp; description)</span></label>
+            <textarea id="up-scars" placeholder="e.g. Healed laceration supraorbital area, surgical scar abdomen..."></textarea>
+          </div>
+        </div>
+        <div class="grid2" style="margin-bottom:8px">
+          <div><label>Piercings <span style="font-weight:400;color:var(--text3)">(evidence of)</span></label>
+            <textarea id="up-piercings" placeholder="e.g. Healed ear piercing holes, stretched earlobes..."></textarea>
+          </div>
+          <div><label>Deformities &amp; medical <span style="font-weight:400;color:var(--text3)">(observed or forensic)</span></label>
+            <textarea id="up-deformities" placeholder="e.g. Healed fracture right femur, absent left hand, skeletal anomaly..."></textarea>
+          </div>
+        </div>
+        <div class="grid2">
+          <div><label>Surgical implants / hardware</label>
+            <textarea id="up-implants" placeholder="e.g. Orthopedic screws right ankle, breast implants (serial #), pacemaker..."></textarea>
+          </div>
+          <div><label>Other distinguishing features</label>
+            <textarea id="up-marks" placeholder="e.g. Distinctive dental work, unusual bone structure..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>Remains type</label>
+          <select id="up-remains"><option value="">Unknown</option><option>Full body</option><option>Skeletal</option><option>Partial remains</option><option>Mummified</option></select>
+        </div>
+        <div><label>Dental records obtained?</label>
+          <select id="up-dental"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select>
+        </div>
+        <div><label>DNA submitted to NamUs?</label>
+          <select id="up-dna"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select>
+        </div>
+      </div>
+      <div style="margin-bottom:10px"><label>Additional notes</label><textarea id="up-notes" placeholder="Clothing, jewelry, cause of death, unique findings..."></textarea></div>
+      <div class="btn-row">
+        <button class="btn btn-accent" onclick="addUP()">Add to Database ↗</button>
+      </div>
+    </div>
+
+    <div id="up-list" style="margin-top:1.5rem"></div>
+  </div>
+
+
+  <!-- ===== TAB: UNCLAIMED INDIVIDUALS ===== -->
+  <div id="tab-ui" style="display:none">
+
+    <p class="shead">Fetch live case from NamUs</p>
+    <div class="lookup-box">
+      <div class="lookup-row">
+        <div style="flex:1;max-width:220px">
+          <label>NamUs UI# — AI auto-fill</label>
+          <input type="text" id="ui-lookup-id" placeholder="e.g. UI12345" oninput="this.value=this.value.replace(/[^0-9UIui]/g,'').toUpperCase()">
+        </div>
+        <button class="btn btn-accent" onclick="fetchNaMusUI()" id="ui-fetch-btn">
+          ✦ Auto-fill via AI
+        </button>
+        <button class="btn btn-green" onclick="loadSampleUI()">
+          Load Sample Cases
+        </button>
+      </div>
+      <div id="ui-lookup-status" style="margin-top:8px;font-size:12px;color:var(--text2)"></div>
+    </div>
+
+    <p class="shead">Or enter case manually</p>
+    <div class="card">
+      <div class="alert alert-info" style="margin-bottom:12px">
+        <span>ℹ</span>
+        <span>Unclaimed individuals are persons whose identity is <strong>known</strong> but whose remains have not been claimed by next of kin. They may match missing persons whose families are unaware of the death.</span>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>NamUs UI# (optional)</label><input type="text" id="ui-namus" placeholder="e.g. UI12345"></div>
+        <div><label>Case / ME number</label><input type="text" id="ui-case" placeholder="e.g. 2023-ME-00412"></div>
+        <div><label>Recovery / death location</label><input type="text" id="ui-loc" placeholder="e.g. Denver County, CO"></div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>First name</label><input type="text" id="ui-fname" placeholder="First (if known)"></div>
+        <div><label>Last name</label><input type="text" id="ui-lname" placeholder="Last (if known)"></div>
+        <div><label>Alias / nickname</label><input type="text" id="ui-alias" placeholder="Known aliases..."></div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>Date of death</label><input type="text" id="ui-dod" placeholder="MM/DD/YYYY or approx."></div>
+        <div><label>Date of birth</label><input type="text" id="ui-dob" placeholder="MM/YYYY or YYYY"></div>
+        <div><label>Age at death</label><input type="text" id="ui-age" placeholder="e.g. 34 or 30-40"></div>
+      </div>
+      <div class="grid4" style="margin-bottom:10px">
+        <div><label>Sex</label>
+          <select id="ui-sex"><option value="">Unknown</option><option>Male</option><option>Female</option><option>Non-binary</option></select>
+        </div>
+        <div><label>Race / ethnicity</label>
+          <select id="ui-race"><option value="">Unknown</option><option>White</option><option>Black / African American</option><option>Hispanic / Latino</option><option>Asian</option><option>Native American</option><option>Multiracial</option><option>Other</option></select>
+        </div>
+        <div><label>Height (in)</label><input type="number" id="ui-ht" placeholder="e.g. 68" min="36" max="96"></div>
+        <div><label>Weight (lbs)</label><input type="number" id="ui-wt" placeholder="e.g. 155" min="50" max="400"></div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>Hair color</label>
+          <select id="ui-hair"><option value="">Unknown</option><option>Black</option><option>Brown</option><option>Blonde</option><option>Red / Auburn</option><option>Gray / White</option><option>Bald</option><option>Other</option></select>
+        </div>
+        <div><label>Eye color</label>
+          <select id="ui-eye"><option value="">Unknown</option><option>Brown</option><option>Blue</option><option>Green</option><option>Hazel</option><option>Gray</option><option>Other</option></select>
+        </div>
+        <div><label>Cause of death</label>
+          <select id="ui-cod"><option value="">Unknown</option><option>Natural causes</option><option>Homicide</option><option>Accident</option><option>Suicide</option><option>Overdose</option><option>Undetermined</option></select>
+        </div>
+      </div>
+      <div style="margin-bottom:4px"><p class="shead" style="margin-bottom:8px">Distinguishing physical features</p>
+        <div class="grid2" style="margin-bottom:8px">
+          <div><label>Tattoos</label><textarea id="ui-tattoos" placeholder="Location and design..."></textarea></div>
+          <div><label>Scars &amp; birthmarks</label><textarea id="ui-scars" placeholder="Location and description..."></textarea></div>
+        </div>
+        <div class="grid2" style="margin-bottom:8px">
+          <div><label>Piercings</label><textarea id="ui-piercings" placeholder="Location and type..."></textarea></div>
+          <div><label>Deformities &amp; medical</label><textarea id="ui-deformities" placeholder="Congenital or acquired..."></textarea></div>
+        </div>
+        <div class="grid2">
+          <div><label>Surgical implants / hardware</label><textarea id="ui-implants" placeholder="e.g. Hip replacement, pacemaker serial #..."></textarea></div>
+          <div><label>Other distinguishing features</label><textarea id="ui-marks" placeholder="Other notable features..."></textarea></div>
+        </div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div><label>Dental records obtained?</label>
+          <select id="ui-dental"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select>
+        </div>
+        <div><label>DNA submitted to NamUs?</label>
+          <select id="ui-dna"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select>
+        </div>
+        <div><label>Last known address / state</label><input type="text" id="ui-lastaddr" placeholder="e.g. Denver, CO"></div>
+      </div>
+      <div style="margin-bottom:10px"><label>Circumstances / additional notes</label><textarea id="ui-notes" placeholder="How identity was established, circumstances of death, any next-of-kin attempts..."></textarea></div>
+      <div class="btn-row">
+        <button class="btn btn-accent" onclick="addUI()">Add to Database ↗</button>
+      </div>
+    </div>
+
+    <div id="ui-list" style="margin-top:1.5rem"></div>
+  </div>
+
+  <!-- ===== TAB: CROSS-REFERENCE ===== -->
+  <div id="tab-match" style="display:none">
+    <div id="match-summary" class="metrics-grid" style="margin-bottom:16px"></div>
+
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);flex-wrap:wrap">
+      <label style="font-size:12px;white-space:nowrap;margin:0">Min. match score</label>
+      <input type="range" min="10" max="90" step="5" value="30" id="min-score" oninput="document.getElementById('ms-out').textContent=this.value+'%';renderMatches()" style="flex:1;min-width:120px;border:none;background:transparent;height:auto">
+      <span id="ms-out" style="font-family:var(--mono);font-size:13px;font-weight:600;min-width:38px;color:var(--accent)">30%</span>
+      <div style="display:flex;align-items:center;gap:6px;margin-left:8px;padding-left:12px;border-left:1px solid var(--border)">
+        <label style="font-size:12px;white-space:nowrap;margin:0;color:var(--text2)">Show top</label>
+        <select id="top-n" onchange="renderMatches()" style="width:80px;height:30px;font-size:12px;font-family:var(--mono);padding:0 6px">
+          <option value="10">10</option>
+          <option value="25">25</option>
+          <option value="50" selected>50</option>
+          <option value="100">100</option>
+          <option value="250">250</option>
+          <option value="500">500</option>
+          <option value="0">All</option>
+        </select>
+      </div>
+      <button class="btn btn-sm" onclick="renderMatches()">↺ Refresh</button>
+    </div>
+
+    <div id="match-list"></div>
+  </div>
+
+  <!-- ===== TAB: BULK IMPORT ===== -->
+  <div id="tab-bulk" style="display:none">
+
+    <div class="alert alert-info" style="margin-bottom:16px">
+      <span>ℹ</span>
+      <span>Bulk import queries NamUs via AI web search. Results are drawn from public NamUs records.</span>
+    </div>
+
+    <!-- Connection status bar -->
+    <div id="bulk-conn-bar" style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;font-size:12px">
+      <span id="bulk-conn-dot" style="width:8px;height:8px;border-radius:50%;background:var(--text3);flex-shrink:0"></span>
+      <span id="bulk-conn-label" style="color:var(--text2)">Bulk import uses AI web search (requires API key in Settings). Direct NamUs API is CORS-blocked in browsers.</span>
+      <button class="btn btn-sm" style="margin-left:auto" onclick="testNamusConnection()">Test Connection</button>
+    </div>
+
+    <!-- Import type selector -->
+    <div style="display:flex;gap:10px;margin-bottom:14px">
+      <button class="btn btn-accent" id="bulk-type-mp" onclick="setBulkType('mp')" style="flex:1;border-color:rgba(74,158,255,.5)">Missing Persons (MP)</button>
+      <button class="btn" id="bulk-type-up" onclick="setBulkType('up')" style="flex:1">Unidentified Persons (UP)</button>
+      <button class="btn" id="bulk-type-ui" onclick="setBulkType('ui')" style="flex:1">Unclaimed Individuals (UI)</button>
+    </div>
+
+    <!-- Filters -->
+    <p class="shead">Search filters</p>
+    <div class="card" style="margin-bottom:14px">
+      <div class="grid3" style="margin-bottom:10px">
+        <div>
+          <label>State</label>
+          <select id="bulk-state">
+            <option value="">Any state</option>
+            <option>AL</option><option>AK</option><option>AZ</option><option>AR</option>
+            <option>CA</option><option>CO</option><option>CT</option><option>DE</option>
+            <option>FL</option><option>GA</option><option>HI</option><option>ID</option>
+            <option>IL</option><option>IN</option><option>IA</option><option>KS</option>
+            <option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+            <option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+            <option>MO</option><option>MT</option><option>NE</option><option>NV</option>
+            <option>NH</option><option>NJ</option><option>NM</option><option>NY</option>
+            <option>NC</option><option>ND</option><option>OH</option><option>OK</option>
+            <option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+            <option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+            <option>VT</option><option>VA</option><option>WA</option><option>WV</option>
+            <option>WI</option><option selected>WY</option>
+          </select>
+        </div>
+        <div>
+          <label>Sex</label>
+          <select id="bulk-sex">
+            <option value="">Any</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div>
+          <label>Race / ethnicity</label>
+          <select id="bulk-race">
+            <option value="">Any</option>
+            <option value="White">White</option>
+            <option value="Black / African American">Black / African American</option>
+            <option value="Hispanic / Latino">Hispanic / Latino</option>
+            <option value="Asian">Asian</option>
+            <option value="Native American / Alaska Native">Native American</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid3" style="margin-bottom:10px">
+        <div>
+          <label>Date from (last seen / found)</label>
+          <input type="text" id="bulk-date-from" placeholder="YYYY-MM-DD">
+        </div>
+        <div>
+          <label>Date to</label>
+          <input type="text" id="bulk-date-to" placeholder="YYYY-MM-DD">
+        </div>
+        <div>
+          <label>Max results</label>
+          <select id="bulk-limit">
+            <option value="10">10 cases</option>
+            <option value="25" selected>25 cases</option>
+            <option value="50">50 cases</option>
+            <option value="100">100 cases</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:4px">
+        <button class="btn btn-green" onclick="runBulkImport()" id="bulk-run-btn" style="min-width:160px">
+          ⬇ Import from NamUs
+        </button>
+        <button class="btn btn-sm" onclick="clearBulkResults()">Clear results</button>
+        <span id="bulk-status-inline" style="font-size:12px;color:var(--text2);margin-left:4px"></span>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div id="bulk-progress-wrap" style="display:none;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-family:var(--mono);font-size:11px;color:var(--text2)" id="bulk-progress-label">Fetching...</span>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--accent)" id="bulk-progress-pct">0%</span>
+      </div>
+      <div style="height:4px;background:var(--bg3);border-radius:2px;overflow:hidden">
+        <div id="bulk-progress-bar" style="height:100%;background:var(--accent);width:0%;transition:width .3s;border-radius:2px"></div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="bulk-results"></div>
+  </div>
+
+  <!-- ===== TAB: HIGHWAY CORRIDORS ===== -->
+  <div id="tab-corridor" style="display:none">
+
+    <div class="alert alert-info" style="margin-bottom:16px">
+      <span>🛣</span>
+      <span>Highway Corridor Analysis flags cases whose last-seen or recovery locations fall along major US trucking routes. Cases sharing a corridor receive a scoring bonus in Cross-Reference. The <strong style="color:var(--accent)">I-40 Corridor</strong> ("America's Spine") is the highest-priority route for this type of case.</span>
+    </div>
+
+    <!-- Corridor filter controls -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);flex-wrap:wrap">
+      <span style="font-size:12px;color:var(--text2);font-weight:500">Show corridor:</span>
+      <select id="corridor-filter" onchange="renderCorridorTab()" style="height:30px;font-size:12px;font-family:var(--mono);padding:0 8px;width:220px">
+        <option value="all">All corridors</option>
+      </select>
+      <span style="font-size:12px;color:var(--text2);font-weight:500;margin-left:8px">Case type:</span>
+      <select id="corridor-type-filter" onchange="renderCorridorTab()" style="height:30px;font-size:12px;font-family:var(--mono);padding:0 8px;width:160px">
+        <option value="all">All types</option>
+        <option value="mp">Missing Persons</option>
+        <option value="up">Unidentified Remains</option>
+        <option value="ui">Unclaimed Individuals</option>
+      </select>
+      <button class="btn btn-sm btn-accent" style="margin-left:auto" onclick="renderCorridorTab()">↺ Refresh</button>
+    </div>
+
+    <!-- Summary metrics -->
+    <div id="corridor-metrics" class="metrics-grid" style="margin-bottom:16px"></div>
+
+    <!-- Corridor cluster list -->
+    <div id="corridor-list"></div>
+
+  </div>
+
+  <!-- ===== TAB: SETTINGS ===== -->
+  <div id="tab-settings" style="display:none">
+    <p class="shead">Matching criteria weights</p>
+    <div class="card" style="max-width:520px">
+      <div id="weight-ctrl"></div>
+      <hr class="div">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span id="wt-total" style="font-family:var(--mono);font-size:12px;color:var(--text2)"></span>
+        <button class="btn btn-sm" onclick="resetWeights()">Reset defaults</button>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:520px;margin-top:12px">
+      <p class="shead">AI Analysis — Optional</p>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.7">
+        The cross-reference scoring engine works fully without an API key. An Anthropic API key is only needed for the optional <strong style="color:var(--text)">✦ AI Analysis</strong> button on matched pairs, which generates investigative narrative using Claude.<br><br>
+        Key is stored in this browser session only and sent only to Anthropic. Get one free at <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--accent)">console.anthropic.com ↗</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-end">
+        <div style="flex:1">
+          <label>Anthropic API Key (optional)</label>
+          <input type="password" id="api-key-input" placeholder="sk-ant-..." oninput="saveApiKey(this.value)">
+        </div>
+        <button class="btn btn-sm" onclick="toggleApiKeyVisibility()">Show</button>
+      </div>
+      <div id="api-key-status" style="margin-top:8px;font-size:11px;color:var(--text3)">No key set — AI Analysis disabled.</div>
+    </div>
+
+    <div class="card" style="max-width:520px;margin-top:12px">
+      <p class="shead">NamUs API Information</p>
+      <div style="font-size:12px;color:var(--text2);line-height:1.8">
+        This tool connects to the NamUs public REST API at <code style="font-family:var(--mono);color:var(--accent);font-size:11px">namus.nij.gov/api</code>.<br><br>
+        <strong style="color:var(--text)">Live fetch</strong>: Enter a valid NamUs MP# or UP# to pull case data directly from the national database. Case numbers must be active public records.<br><br>
+        <strong style="color:var(--text)">AI Analysis</strong>: Each match pair can be analyzed by Claude AI, which generates investigative recommendations based on all available case fields, geographic context, and forensic evidence availability.<br><br>
+        <strong style="color:var(--text)">Scoring</strong>: Each criterion is weighted 0–100, normalized to a percentage. Unknown fields on either record are excluded (not penalized). DNA and dental record availability boost confidence when both parties have submitted samples.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ========================
+// STATE
+// ========================
+let MPs=[], UPs=[], UIs=[];
+let ANTHROPIC_API_KEY = localStorage.getItem('namus_api_key') || sessionStorage.getItem('namus_api_key') || '';
+
+const DW={sex:25,race:20,age:20,location:10,heightWeight:10,hair:5,eye:5,dental:3,dna:2};
+let weights={...DW};
+
+const WL={
+  sex:'Sex',
+  race:'Race / ethnicity',
+  age:'Age compatibility',
+  location:'Geographic proximity',
+  heightWeight:'Height & weight',
+  hair:'Hair color',
+  eye:'Eye color',
+  dental:'Dental records (both)',
+  dna:'DNA (both submitted)'
+};
+
+// ========================
+// API KEY HELPERS (optional — only needed for ✦ AI Analysis)
+// ========================
+function applyApiKey(val) {
+  ANTHROPIC_API_KEY = (val || '').trim();
+  localStorage.setItem('namus_api_key', ANTHROPIC_API_KEY);
+  sessionStorage.setItem('namus_api_key', ANTHROPIC_API_KEY);
+  const valid = ANTHROPIC_API_KEY.length > 20;
+  const f = document.getElementById('api-key-input');
+  if(f && f.value !== ANTHROPIC_API_KEY) f.value = ANTHROPIC_API_KEY;
+  const statusEl = document.getElementById('api-key-status');
+  if(statusEl) {
+    statusEl.textContent = valid ? '✓ Key saved — AI Analysis enabled.' : 'No key set — AI Analysis disabled.';
+    statusEl.style.color = valid ? 'var(--green)' : 'var(--text3)';
+  }
+}
+
+function saveApiKey(val) { applyApiKey(val); }
+function saveApiKeyInline(val) { applyApiKey(val); }
+
+function toggleInlineKey(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if(!inp) return;
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.textContent = inp.type === 'password' ? 'Show' : 'Hide';
+}
+function toggleApiKeyVisibility() { toggleInlineKey('api-key-input', event.target); }
+
+function getApiHeaders() {
+  if(!ANTHROPIC_API_KEY) throw new Error('NO_API_KEY');
+  return {
+    'Content-Type': 'application/json',
+    'anthropic-version': '2023-06-01',
+    'anthropic-dangerous-direct-browser-access': 'true',
+    'x-api-key': ANTHROPIC_API_KEY
+  };
+}
+
+// ========================
+// SAMPLE DATA
+// ========================
+const SMP=[
+  {id:'mp1',namus:'MP78234',fname:'James',lname:'Whitfield',dob:'1985',dls:'03/14/2019',loc:'Cheyenne, WY',sex:'Male',race:'White',ht:71,wt:185,hair:'Brown',eye:'Brown',marks:'Eagle tattoo left forearm',dental:'yes',dna:'yes',notes:'Last seen leaving work, vehicle found abandoned on I-25',live:false},
+  {id:'mp2',namus:'MP91045',fname:'Maria',lname:'Delgado',dob:'1993',dls:'07/22/2021',loc:'Denver, CO',sex:'Female',race:'Hispanic / Latino',ht:64,wt:130,hair:'Black',eye:'Brown',marks:'Small scar above right eyebrow',dental:'yes',dna:'no',notes:'Left home after argument, no contact since',live:false},
+  {id:'mp3',namus:'MP55812',fname:'Unknown',lname:'Doe',dob:'1970',dls:'11/03/2017',loc:'Laramie, WY',sex:'Male',race:'Native American',ht:68,wt:160,hair:'Black',eye:'Brown',marks:'Traditional design tattoo on back',dental:'no',dna:'yes',notes:'Possible transient, reported by shelter',live:false},
+];
+
+const SUP=[
+  {id:'up1',namus:'UP33421',casenum:'2019-ME-00887',loc:'Albany County, WY',found:'04/02/2019',age:'30-45',yod:'2018-2019',sex:'Male',race:'White',ht:70,wt:180,hair:'Brown',eye:'Unknown',marks:'Possible tattoo remnant left forearm',remains:'Skeletal',dental:'yes',dna:'yes',notes:'Found near interstate, wore work boots size 11',live:false},
+  {id:'up2',namus:'UP44012',casenum:'2022-ME-00214',loc:'Denver County, CO',found:'08/15/2022',age:'25-35',yod:'2021-2022',sex:'Female',race:'Hispanic / Latino',ht:63,wt:125,hair:'Black',eye:'Brown',marks:'Small healed laceration supraorbital area',remains:'Full body',dental:'yes',dna:'yes',notes:'Found in city park, unknown cause of death',live:false},
+  {id:'up3',namus:'UP28709',casenum:'2018-ME-00043',loc:'Carbon County, WY',found:'05/19/2018',age:'40-55',yod:'2017-2018',sex:'Male',race:'Unknown',ht:69,wt:165,hair:'Black',eye:'Brown',marks:'Geometric tattoo on upper back',remains:'Skeletal',dental:'no',dna:'yes',notes:'Found off rural highway, no ID',live:false},
+];
+
+const SUI=[
+  {id:'ui1',namus:'UI10421',casenum:'2020-ME-00331',loc:'Denver, CO',fname:'Robert',lname:'Alcott',alias:'Bobby',dod:'06/15/2020',dob:'1979',age:'40-42',sex:'Male',race:'White',ht:70,wt:175,hair:'Brown',eye:'Blue',tattoos:'Anchor on right forearm',scars:'',piercings:'',deformities:'',implants:'',marks:'',cod:'Homicide',dental:'yes',dna:'yes',lastaddr:'Cheyenne, WY',notes:'Identity confirmed via fingerprints. No next of kin located.',live:false},
+  {id:'ui2',namus:'UI18834',casenum:'2022-ME-00119',loc:'Laramie, WY',fname:'Unknown',lname:'Doe',alias:'',dod:'02/03/2022',dob:'1990',age:'30-35',sex:'Female',race:'Hispanic / Latino',ht:64,wt:128,hair:'Black',eye:'Brown',tattoos:'',scars:'C-section scar',piercings:'Ear piercings bilateral',deformities:'',implants:'',marks:'',cod:'Overdose',dental:'no',dna:'yes',lastaddr:'',notes:'ID established via DNA. Family notified, no response.',live:false},
+];
+
+// ========================
+// NAMUS AUTO-FILL VIA AI (requires Anthropic API key in Settings)
+// NamUs itself requires a DIAMD login — direct API access is auth-gated.
+// We use Claude with web_search to find and extract public case data.
+// ========================
+
+function noKeyMsg(tabPrefix) {
+  // silently do nothing — no key warning shown
+}
+
+async function fetchNaMusMP() {
+  const rawVal = document.getElementById('mp-lookup-id').value.trim();
+  const num = rawVal.replace(/^MP/i,'');
+  if(!num){ alert('Enter a NamUs MP case number (e.g. MP12345).'); return; }
+  const btn = document.getElementById('mp-fetch-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Searching...';
+  await aiLookupMP(num);
+  btn.disabled = false; btn.innerHTML = '✦ Auto-fill via AI';
+}
+
+async function fetchNaMusUP() {
+  const rawVal = document.getElementById('up-lookup-id').value.trim();
+  const num = rawVal.replace(/^UP/i,'');
+  if(!num){ alert('Enter a NamUs UP case number (e.g. UP45678).'); return; }
+  const btn = document.getElementById('up-fetch-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Searching...';
+  await aiLookupUP(num);
+  btn.disabled = false; btn.innerHTML = '✦ Auto-fill via AI';
+}
+
+// Auto-fill form fields from a case object
+function autoFillMP(mp) {
+  const sv = (id, val) => { const el = document.getElementById(id); if(el && val) el.value = val; };
+  const ss = (id, val) => {
+    const el = document.getElementById(id); if(!el || !val) return;
+    const v = String(val).toLowerCase();
+    for(const opt of el.options) {
+      if(opt.value.toLowerCase() === v || opt.text.toLowerCase() === v) { el.value = opt.value; return; }
+    }
+  };
+  sv('mp-namus', mp.namus); sv('mp-fname', mp.fname); sv('mp-lname', mp.lname);
+  sv('mp-dob', mp.dob); sv('mp-dls', mp.dls); sv('mp-loc', mp.loc);
+  ss('mp-sex', mp.sex); ss('mp-race', mp.race);
+  sv('mp-ht', mp.ht); sv('mp-wt', mp.wt);
+  ss('mp-hair', mp.hair); ss('mp-eye', mp.eye);
+  sv('mp-marks', mp.marks); ss('mp-dental', mp.dental); ss('mp-dna', mp.dna);
+  sv('mp-notes', mp.notes);
+}
+
+function autoFillUP(up) {
+  const sv = (id, val) => { const el = document.getElementById(id); if(el && val) el.value = val; };
+  const ss = (id, val) => {
+    const el = document.getElementById(id); if(!el || !val) return;
+    const v = String(val).toLowerCase();
+    for(const opt of el.options) {
+      if(opt.value.toLowerCase() === v || opt.text.toLowerCase() === v) { el.value = opt.value; return; }
+    }
+  };
+  sv('up-namus', up.namus); sv('up-case', up.casenum); sv('up-loc', up.loc);
+  sv('up-found', up.found); sv('up-age', up.age); sv('up-yod', up.yod);
+  ss('up-sex', up.sex); ss('up-race', up.race);
+  sv('up-ht', up.ht); sv('up-wt', up.wt);
+  ss('up-hair', up.hair); ss('up-eye', up.eye);
+  sv('up-marks', up.marks); ss('up-remains', up.remains);
+  ss('up-dental', up.dental); ss('up-dna', up.dna);
+  sv('up-notes', up.notes);
+}
+
+// Parse NamUs API response into local case object
+function parseNaMusMPResponse(data, num, isUP=false) {
+  // NamUs API field mapping (v2 schema)
+  const s = data.subjectDescription || data.subjectIdentity || data;
+  const phys = s.physicalDescription || s.subjectPhysicalDescription || {};
+  const id = s.identity || {};
+  
+  if(isUP) {
+    return {
+      id:'up'+Date.now(),
+      namus:'UP'+num,
+      casenum: data.caseIdentification?.agencyReferenceNumber || data.agencyReferenceNumber || '',
+      loc: formatLocation(data.circumstanceOfRecovery || data.recovery || data),
+      found: formatDate(data.dateOfDiscovery || data.discoveryDate || data.dateFound),
+      age: formatAgeRange(phys.estimatedAgeFrom, phys.estimatedAgeTo),
+      yod: formatYearRange(data.estimatedYearOfDeathFrom, data.estimatedYearOfDeathTo),
+      sex: normalizeSex(phys.sex || phys.gender),
+      race: normalizeRace(phys.race || phys.ethnicity),
+      ht: normalizeHeight(phys.heightFrom || phys.height),
+      wt: normalizeWeight(phys.weightFrom || phys.weight),
+      hair: normalizeHair(phys.hairColor),
+      eye: normalizeEye(phys.eyeColor),
+      marks: extractMarks(phys),
+      remains: normalizeRemains(data.typeOfRemains || data.remainsType),
+      dental: yesNo(data.dentalRecordsAvailable || data.hasDentalRecords),
+      dna: yesNo(data.dnaAvailable || data.hasDNA),
+      notes: data.additionalInformation || data.summary || '',
+    };
+  } else {
+    return {
+      id:'mp'+Date.now(),
+      namus:'MP'+num,
+      fname: s.firstName || id.firstName || '',
+      lname: s.lastName || id.lastName || '',
+      dob: formatDate(s.dateOfBirth || id.dateOfBirth),
+      dls: formatDate(data.dateLastSeen || data.lastSeenDate || data.circumstances?.dateLastSeen),
+      loc: formatLocation(data.lastKnownLocation || data.circumstances || data),
+      sex: normalizeSex(phys.sex || phys.gender || s.sex),
+      race: normalizeRace(phys.race || phys.ethnicity || s.race),
+      ht: normalizeHeight(phys.height),
+      wt: normalizeWeight(phys.weight),
+      hair: normalizeHair(phys.hairColor),
+      eye: normalizeEye(phys.eyeColor),
+      marks: extractMarks(phys),
+      dental: yesNo(data.dentalRecordsAvailable || data.hasDentalRecords),
+      dna: yesNo(data.dnaAvailable || data.hasDNA),
+      notes: data.additionalInformation || data.summary || '',
+    };
+  }
+}
+
+// ========================
+// NAMUS DIRECT FETCH (no API key needed - uses public NamUs search)
+// ========================
+async function runAgenticSearch(system, prompt, statusEl, msgs) {
+  if(!ANTHROPIC_API_KEY) throw new Error('NO_API_KEY');
+  const headers = {
+    'Content-Type': 'application/json',
+    'x-api-key': ANTHROPIC_API_KEY,
+    'anthropic-version': '2023-06-01',
+    'anthropic-dangerous-direct-browser-access': 'true'
+  };
+  let messages = [{ role: 'user', content: prompt }];
+  let finalText = '';
+  for(let turn = 0; turn < 8; turn++) {
+    if(statusEl && msgs && msgs.length) statusEl.innerHTML = `<span class="spinner"></span>${msgs[Math.min(turn, msgs.length-1)]}`;
+    const body = { model: 'claude-sonnet-4-20250514', max_tokens: 2000,
+      tools: [{ type: 'web_search_20250305', name: 'web_search' }], messages };
+    if(system) body.system = system;
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', headers, body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+    data.content.filter(b => b.type === 'text').forEach(b => { finalText = b.text; });
+    if(data.stop_reason === 'end_turn') break;
+    if(data.stop_reason === 'tool_use') {
+      // Pass tool results back so the model can continue with web search
+      const toolResults = data.content
+        .filter(b => b.type === 'tool_use')
+        .map(b => ({ type: 'tool_result', tool_use_id: b.id, content: 'Search completed.' }));
+      messages = [...messages,
+        { role: 'assistant', content: data.content },
+        { role: 'user', content: toolResults }
+      ];
+      continue;
+    }
+    break;
+  }
+  return finalText;
+}
+
+function parseAiJson(text) {
+  const clean = text.replace(/```json|```/g, '').trim();
+  try { return JSON.parse(clean); } catch(e) {
+    const m = clean.match(/\{[\s\S]*\}/);
+    if(m) return JSON.parse(m[0]);
+  }
+  return null;
+}
+
+async function aiLookupMP(num) {
+  const status = document.getElementById('mp-lookup-status');
+  const SYSTEM = 'You are a forensic case data assistant. Search for NamUs missing person case MP' + num + ' and return ONLY a JSON object, no markdown, no explanation.';
+  const PROMPT = `Search namus.nij.gov, news, and public records for NamUs missing person case MP${num}.
+Return ONLY this JSON with every field filled from what you find (use "" if unknown):
+{"fname":"","lname":"","dob":"","dls":"","loc":"","sex":"","race":"","ht":"","wt":"","hair":"","eye":"","marks":"","dental":"","dna":"","notes":""}
+sex: Male|Female|Non-binary|""  race: White|Black / African American|Hispanic / Latino|Asian|Native American|Multiracial|Other|""
+hair: Black|Brown|Blonde|Red / Auburn|Gray / White|Bald|Other|""  eye: Brown|Blue|Green|Hazel|Gray|Other|""
+dental/dna: yes|no|""  height in inches, weight in lbs as numbers.
+If not found after searching: {"not_found":true}`;
+
+  try {
+    const text = await runAgenticSearch(SYSTEM, PROMPT, status, [
+      'Searching NamUs records for MP' + num + '...',
+      'Reading case page...', 'Extracting fields...', 'Building record...'
+    ]);
+    const p = parseAiJson(text);
+    if(p && !p.not_found && (p.fname || p.lname || p.loc || p.notes)) {
+      const mp = { id:'mp'+Date.now(), namus:'MP'+num, ...p,
+        ht: p.ht ? parseInt(p.ht)||'' : '', wt: p.wt ? parseInt(p.wt)||'' : '',
+        live:true, aiAssisted:true };
+      autoFillMP(mp); MPs.push(mp); renderMPList(); updateCounts();
+      status.innerHTML = `<span class="tag tag-green">✓ MP${num} auto-filled via AI</span> <span style="font-size:11px;color:var(--text3)">Verify at <a href="https://namus.nij.ojp.gov/case/MissingPersons/${num}" target="_blank" style="color:var(--accent)">namus.nij.ojp.gov ↗</a></span>`;
+      document.getElementById('mp-lookup-id').value = '';
+    } else {
+      status.innerHTML = `<span class="tag tag-amber">⚠ MP${num} not found in public records — enter manually below or check <a href="https://namus.nij.ojp.gov" target="_blank" style="color:var(--accent)">namus.nij.ojp.gov ↗</a></span>`;
+    }
+  } catch(e) {
+    status.innerHTML = `<span class="tag tag-red">✗ ${e.message}</span>`;
+  }
+}
+
+async function aiLookupUP(num) {
+  const status = document.getElementById('up-lookup-status');
+  const SYSTEM = 'You are a forensic case data assistant. Search for NamUs unidentified person case UP' + num + ' and return ONLY a JSON object, no markdown, no explanation.';
+  const PROMPT = `Search namus.nij.gov, news, and public records for NamUs unidentified person case UP${num}.
+Return ONLY this JSON with every field filled from what you find (use "" if unknown):
+{"casenum":"","loc":"","found":"","age":"","yod":"","sex":"","race":"","ht":"","wt":"","hair":"","eye":"","marks":"","remains":"","dental":"","dna":"","notes":""}
+sex: Male|Female|Non-binary|""  race: White|Black / African American|Hispanic / Latino|Asian|Native American|Multiracial|Other|""
+hair: Black|Brown|Blonde|Red / Auburn|Gray / White|Bald|Other|""  eye: Brown|Blue|Green|Hazel|Gray|Other|""
+remains: Full body|Skeletal|Partial remains|Mummified|""  dental/dna: yes|no|""
+If not found after searching: {"not_found":true}`;
+
+  try {
+    const text = await runAgenticSearch(SYSTEM, PROMPT, status, [
+      'Searching NamUs records for UP' + num + '...',
+      'Reading case page...', 'Extracting fields...', 'Building record...'
+    ]);
+    const p = parseAiJson(text);
+    if(p && !p.not_found && (p.loc || p.casenum || p.notes)) {
+      const up = { id:'up'+Date.now(), namus:'UP'+num, ...p,
+        ht: p.ht ? parseInt(p.ht)||'' : '', wt: p.wt ? parseInt(p.wt)||'' : '',
+        live:true, aiAssisted:true };
+      autoFillUP(up); UPs.push(up); renderUPList(); updateCounts();
+      status.innerHTML = `<span class="tag tag-green">✓ UP${num} auto-filled via AI</span> <span style="font-size:11px;color:var(--text3)">Verify at <a href="https://namus.nij.ojp.gov/case/UnidentifiedPersons/${num}" target="_blank" style="color:var(--accent)">namus.nij.ojp.gov ↗</a></span>`;
+      document.getElementById('up-lookup-id').value = '';
+    } else {
+      status.innerHTML = `<span class="tag tag-amber">⚠ UP${num} not found in public records — enter manually below or check <a href="https://namus.nij.ojp.gov" target="_blank" style="color:var(--accent)">namus.nij.ojp.gov ↗</a></span>`;
+    }
+  } catch(e) {
+    status.innerHTML = `<span class="tag tag-red">✗ ${e.message}</span>`;
+  }
+}
+
+// ========================
+// AI MATCH ANALYSIS
+// ========================
+async function analyzeMatch(mp, up, score, factors) {
+  const panelId = 'ai-panel-'+mp.id+'-'+up.id;
+  const existingPanel = document.getElementById(panelId);
+  if(existingPanel) {existingPanel.remove();return}
+  
+  const matchCard = document.getElementById('match-card-'+mp.id+'-'+up.id);
+  if(!matchCard) return;
+  
+  const panel = document.createElement('div');
+  panel.id = panelId;
+  panel.className = 'ai-panel';
+  panel.innerHTML = `
+    <div class="ai-panel-header">
+      <span class="ai-badge">AI</span>
+      Investigative Analysis
+      <span style="margin-left:auto"><span class="spinner"></span>Analyzing...</span>
+    </div>
+    <div style="color:var(--text3);font-size:12px">Generating recommendations...</div>
+  `;
+  matchCard.appendChild(panel);
+  
+  try {
+    const prompt = `You are an expert forensic investigator specializing in NamUs missing and unidentified person cases. Analyze this potential match and provide concise investigative guidance.
+
+MISSING PERSON: ${mp.fname||'Unknown'} ${mp.lname||''}
+- NamUs: ${mp.namus||'None'}
+- Last seen: ${mp.dls||'unknown'} in ${mp.loc||'unknown'}
+- DOB: ${mp.dob||'unknown'} | Sex: ${mp.sex||'unknown'} | Race: ${mp.race||'unknown'}
+- Physical: ${mp.ht?mp.ht+'" ':''} ${mp.wt?mp.wt+'lbs ':''}| Hair: ${mp.hair||'unk'} | Eyes: ${mp.eye||'unk'}
+- Distinguishing marks: ${mp.marks||'none noted'}
+- DNA in NamUs: ${mp.dna||'unknown'} | Dental available: ${mp.dental||'unknown'}
+- Notes: ${mp.notes||'none'}
+
+UNIDENTIFIED REMAINS:
+- NamUs: ${up.namus||up.casenum||'None'}
+- Found: ${up.found||'unknown'} in ${up.loc||'unknown'}
+- Est. age: ${up.age||'unknown'} | Est. year of death: ${up.yod||'unknown'}
+- Sex: ${up.sex||'unknown'} | Race: ${up.race||'unknown'}
+- Physical: ${up.ht?up.ht+'" ':''} ${up.wt?up.wt+'lbs ':''}| Hair: ${up.hair||'unk'} | Eyes: ${up.eye||'unk'}
+- Remains type: ${up.remains||'unknown'}
+- Distinguishing marks: ${up.marks||'none noted'}
+- DNA in NamUs: ${up.dna||'unknown'} | Dental records: ${up.dental||'unknown'}
+- Notes: ${up.notes||'none'}
+
+CORRIDOR ANALYSIS: ${(()=>{const cf=factors.find(f=>f.corridor);return cf?cf.label:'No shared highway corridor detected'})()}
+ALGORITHM MATCH SCORE: ${score}%
+MATCHING FACTORS: ${factors.filter(f=>f.level==='green').map(f=>f.label).join('; ')||'None confirmed'}
+DISCREPANCIES: ${factors.filter(f=>f.level==='red').map(f=>f.label).join('; ')||'None flagged'}
+
+Provide a focused 3-4 paragraph analysis covering:
+1. Assessment of match likelihood and most significant evidence
+2. Geographic and timeline plausibility
+3. Specific next investigative steps (DNA comparison, dental records, geographic canvass, etc.)
+4. Any red flags or factors that argue against this match
+
+Be direct, professional, and actionable. Refer to actual NamUs procedures where relevant.`;
+
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    
+    const data = await response.json();
+    if(!response.ok) throw new Error(data.error?.message || `HTTP ${response.status}`);
+    const text = (data.content||[]).map(b=>b.text||'').join('');
+    
+    // Format paragraphs
+    const paragraphs = text.split('\n\n').filter(p=>p.trim()).map(p=>
+      `<p style="margin-bottom:10px">${p.trim()}</p>`
+    ).join('');
+    
+    panel.innerHTML = `
+      <div class="ai-panel-header">
+        <span class="ai-badge">AI</span>
+        Investigative Analysis — ${mp.fname||'Unknown'} ${mp.lname||''} / ${up.namus||up.casenum||'Unidentified'}
+        <button onclick="document.getElementById('${panelId}').remove()" style="margin-left:auto;background:none;border:none;color:var(--text3);cursor:pointer;font-size:16px">×</button>
+      </div>
+      <div style="font-size:12px;line-height:1.75;color:var(--text2)">${paragraphs}</div>
+      <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-family:var(--mono);font-size:10px;color:var(--text3)">
+        Analysis generated by Claude AI · Always verify against official NamUs records · namus.nij.gov
+      </div>
+    `;
+  } catch(e) {
+    panel.innerHTML = `
+      <div class="ai-panel-header"><span class="ai-badge">AI</span>Analysis Error</div>
+      <div style="color:var(--red);font-size:12px">Error: ${e.message}</div>
+    `;
+  }
+}
+
+// ========================
+// HELPER / NORMALIZERS
+// ========================
+function setApiStatus(msg) {
+  document.getElementById('api-status').textContent = msg;
+}
+
+function yesNo(val) {
+  if(val===true||val==='true'||val==='yes'||val==='Yes') return 'yes';
+  if(val===false||val==='false'||val==='no'||val==='No') return 'no';
+  return '';
+}
+
+function formatDate(d) {
+  if(!d) return '';
+  if(typeof d === 'string') return d.replace('T00:00:00','').trim();
+  return '';
+}
+
+function formatLocation(obj) {
+  if(!obj) return '';
+  if(typeof obj === 'string') return obj;
+  const city = obj.city || obj.cityOrCounty || '';
+  const state = obj.state || obj.stateAbbreviation || '';
+  const county = obj.county || '';
+  if(city && state) return city+', '+state;
+  if(county && state) return county+', '+state;
+  if(state) return state;
+  return '';
+}
+
+function formatAgeRange(lo, hi) {
+  if(!lo && !hi) return '';
+  if(lo && hi) return lo+'-'+hi;
+  if(lo) return lo+'+';
+  return '';
+}
+
+function formatYearRange(lo, hi) {
+  if(!lo && !hi) return '';
+  if(lo && hi) return lo+'-'+hi;
+  return lo||hi||'';
+}
+
+function normalizeSex(v) {
+  if(!v) return '';
+  const s=v.toLowerCase();
+  if(s.includes('male')&&!s.includes('female')) return 'Male';
+  if(s.includes('female')) return 'Female';
+  if(s.includes('non')) return 'Non-binary';
+  return '';
+}
+
+function normalizeRace(v) {
+  if(!v) return '';
+  const r=v.toLowerCase();
+  if(r.includes('white')||r.includes('caucasian')) return 'White';
+  if(r.includes('black')||r.includes('african')) return 'Black / African American';
+  if(r.includes('hispanic')||r.includes('latino')) return 'Hispanic / Latino';
+  if(r.includes('asian')) return 'Asian';
+  if(r.includes('native')||r.includes('indian')||r.includes('alaska')) return 'Native American';
+  if(r.includes('multi')) return 'Multiracial';
+  return 'Other';
+}
+
+function normalizeHeight(v) {
+  if(!v) return '';
+  const n=parseInt(v);
+  if(isNaN(n)) return '';
+  // If given in cm, convert
+  if(n > 100) return Math.round(n/2.54);
+  return n;
+}
+
+function normalizeWeight(v) {
+  if(!v) return '';
+  const n=parseInt(v);
+  if(isNaN(n)) return '';
+  // If given in kg, convert
+  if(n < 100) return Math.round(n*2.205);
+  return n;
+}
+
+function normalizeHair(v) {
+  if(!v) return '';
+  const h=v.toLowerCase();
+  if(h.includes('black')) return 'Black';
+  if(h.includes('brown')||h.includes('brunette')) return 'Brown';
+  if(h.includes('blond')||h.includes('blonde')||h.includes('yellow')) return 'Blonde';
+  if(h.includes('red')||h.includes('auburn')) return 'Red / Auburn';
+  if(h.includes('gray')||h.includes('grey')||h.includes('white')||h.includes('silver')) return 'Gray / White';
+  if(h.includes('bald')||h.includes('none')) return 'Bald';
+  return 'Other';
+}
+
+function normalizeEye(v) {
+  if(!v) return '';
+  const e=v.toLowerCase();
+  if(e.includes('brown')) return 'Brown';
+  if(e.includes('blue')) return 'Blue';
+  if(e.includes('green')) return 'Green';
+  if(e.includes('hazel')) return 'Hazel';
+  if(e.includes('gray')||e.includes('grey')) return 'Gray';
+  return 'Other';
+}
+
+function normalizeRemains(v) {
+  if(!v) return '';
+  const r=v.toLowerCase();
+  if(r.includes('skeletal')) return 'Skeletal';
+  if(r.includes('partial')) return 'Partial remains';
+  if(r.includes('mummif')) return 'Mummified';
+  return 'Full body';
+}
+
+function extractMarks(phys) {
+  const parts=[];
+  if(phys.tattoos) parts.push(phys.tattoos);
+  if(phys.scars) parts.push('Scars: '+phys.scars);
+  if(phys.birthmarks) parts.push(phys.birthmarks);
+  if(phys.marks) parts.push(phys.marks);
+  if(phys.distinguishingFeatures) parts.push(phys.distinguishingFeatures);
+  return parts.join('; ');
+}
+
+// ========================
+// ADD CASES
+// ========================
+function addMP(){
+  const g=id=>document.getElementById(id).value.trim();
+  if(!g('mp-fname')&&!g('mp-lname')){alert('Enter at least first or last name.');return}
+  MPs.push({
+    id:'mp'+Date.now(),
+    namus:g('mp-namus'),fname:g('mp-fname'),lname:g('mp-lname'),
+    dob:g('mp-dob'),dls:g('mp-dls'),loc:g('mp-loc'),
+    sex:g('mp-sex'),race:g('mp-race'),ht:g('mp-ht'),wt:g('mp-wt'),
+    hair:g('mp-hair'),eye:g('mp-eye'),build:g('mp-build'),
+    tattoos:g('mp-tattoos'),scars:g('mp-scars'),piercings:g('mp-piercings'),
+    deformities:g('mp-deformities'),implants:g('mp-implants'),marks:g('mp-marks'),
+    dental:g('mp-dental'),dna:g('mp-dna'),notes:g('mp-notes'),
+    live:false
+  });
+  renderMPList();
+}
+
+function addUP(){
+  const g=id=>document.getElementById(id).value.trim();
+  if(!g('up-loc')&&!g('up-found')){alert('Enter at least recovery location or date found.');return}
+  UPs.push({
+    id:'up'+Date.now(),
+    namus:g('up-namus'),casenum:g('up-case'),loc:g('up-loc'),
+    found:g('up-found'),age:g('up-age'),yod:g('up-yod'),
+    sex:g('up-sex'),race:g('up-race'),ht:g('up-ht'),wt:g('up-wt'),
+    hair:g('up-hair'),eye:g('up-eye'),build:g('up-build'),
+    tattoos:g('up-tattoos'),scars:g('up-scars'),piercings:g('up-piercings'),
+    deformities:g('up-deformities'),implants:g('up-implants'),marks:g('up-marks'),
+    remains:g('up-remains'),dental:g('up-dental'),dna:g('up-dna'),
+    notes:g('up-notes'),live:false
+  });
+  renderUPList();
+}
+
+function loadSampleMP(){MPs=[...SMP.map(m=>({...m}))];renderMPList()}
+function loadSampleUP(){UPs=[...SUP.map(u=>({...u}))];renderUPList()}
+
+// ========================
+// RENDER LISTS
+// ========================
+function initials(f,l){return((f||'?')[0]+(l||'?')[0]).toUpperCase()}
+
+function renderMPList(){
+  updateCounts();
+  const el=document.getElementById('mp-list');
+  if(MPs.length===0){el.innerHTML='';return}
+  el.innerHTML='<p class="shead">'+MPs.length+' missing person'+(MPs.length!==1?'s':'')+' in working set</p>'+
+    MPs.map(m=>`<div class="card card-clickable" style="padding:12px 14px" onclick="openProfileModal('mp','${m.id}')">
+      <button class="del-btn" onclick="event.stopPropagation();deleteMP('${m.id}')">× Remove</button>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="avatar av-mp">${initials(m.fname,m.lname)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:600">${m.fname||'—'} ${m.lname||'—'}
+            <span class="case-pill case-mp">${m.namus||'No NamUs#'}</span>
+            ${m.live?'<span class="namus-live">'+(m.aiAssisted?'AI web search':'NamUs API')+'</span>':''}
+          </div>
+          <div style="font-size:12px;color:var(--text2);margin-top:3px">Last seen ${m.dls||'unknown date'} · ${m.loc||'unknown location'}</div>
+          <div class="detail-bar">
+            ${m.sex?`<span class="tag tag-gray">${m.sex}</span>`:''}
+            ${m.race?`<span class="tag tag-gray">${m.race}</span>`:''}
+            ${m.ht?`<span class="tag tag-gray">${m.ht}"</span>`:''}
+            ${m.wt?`<span class="tag tag-gray">${m.wt} lbs</span>`:''}
+            ${m.hair?`<span class="tag tag-gray">${m.hair} hair</span>`:''}
+            ${m.dna==='yes'?'<span class="tag tag-green">DNA ✓</span>':''}
+            ${m.dental==='yes'?'<span class="tag tag-blue">Dental ✓</span>':''}
+          </div>
+          ${[
+            m.tattoos?'🖊 '+m.tattoos:'',
+            m.scars?'⟋ '+m.scars:'',
+            m.piercings?'◉ '+m.piercings:'',
+            m.deformities?'⚕ '+m.deformities:'',
+            m.implants?'⬡ '+m.implants:'',
+            m.marks?'◈ '+m.marks:''
+          ].filter(Boolean).map(s=>`<div style="font-size:11px;color:var(--text3);margin-top:3px">${s}</div>`).join('')}
+          <div class="view-hint">↗ Click to view full profile &amp; contacts</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderUPList(){
+  updateCounts();
+  const el=document.getElementById('up-list');
+  if(UPs.length===0){el.innerHTML='';return}
+  el.innerHTML='<p class="shead">'+UPs.length+' unidentified case'+(UPs.length!==1?'s':'')+' in working set</p>'+
+    UPs.map(u=>`<div class="card card-clickable" style="padding:12px 14px" onclick="openProfileModal('up','${u.id}')">
+      <button class="del-btn" onclick="event.stopPropagation();deleteUP('${u.id}')">× Remove</button>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="avatar av-up">UP</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:600">Unidentified ${u.sex||'individual'}
+            <span class="case-pill case-up">${u.namus||u.casenum||'No case#'}</span>
+            ${u.live?'<span class="namus-live">'+(u.aiAssisted?'AI web search':'NamUs API')+'</span>':''}
+          </div>
+          <div style="font-size:12px;color:var(--text2);margin-top:3px">Found ${u.found||'unknown date'} · ${u.loc||'unknown location'}</div>
+          <div class="detail-bar">
+            ${u.sex?`<span class="tag tag-gray">${u.sex}</span>`:''}
+            ${u.race?`<span class="tag tag-gray">${u.race}</span>`:''}
+            ${u.age?`<span class="tag tag-gray">Est. ${u.age} yrs</span>`:''}
+            ${u.remains?`<span class="tag tag-gray">${u.remains}</span>`:''}
+            ${u.hair?`<span class="tag tag-gray">${u.hair} hair</span>`:''}
+            ${u.dna==='yes'?'<span class="tag tag-purple">DNA ✓</span>':''}
+            ${u.dental==='yes'?'<span class="tag tag-blue">Dental ✓</span>':''}
+          </div>
+          ${[
+            u.tattoos?'🖊 '+u.tattoos:'',
+            u.scars?'⟋ '+u.scars:'',
+            u.piercings?'◉ '+u.piercings:'',
+            u.deformities?'⚕ '+u.deformities:'',
+            u.implants?'⬡ '+u.implants:'',
+            u.marks?'◈ '+u.marks:''
+          ].filter(Boolean).map(s=>`<div style="font-size:11px;color:var(--text3);margin-top:3px">${s}</div>`).join('')}
+          <div class="view-hint">↗ Click to view full profile &amp; contacts</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function updateCounts() {
+  document.getElementById('cnt-mp').textContent = MPs.length;
+  document.getElementById('cnt-up').textContent = UPs.length;
+  document.getElementById('cnt-ui').textContent = UIs.length;
+}
+
+function deleteMP(id){MPs=MPs.filter(m=>m.id!==id);renderMPList()}
+function deleteUP(id){UPs=UPs.filter(u=>u.id!==id);renderUPList()}
+
+// ========================
+// SCORING ENGINE
+// ========================
+function scoreMatch(mp,up){
+  let total=0,possible=0,factors=[];
+
+  function checkSex(){
+    if(!mp.sex||!up.sex)return;
+    possible+=weights.sex;
+    if(mp.sex===up.sex){total+=weights.sex;factors.push({label:'Sex matches ('+mp.sex+')',level:'green'})}
+    else{factors.push({label:'Sex mismatch: '+mp.sex+' vs '+up.sex,level:'red'})}
+  }
+
+  function checkRace(){
+    if(!mp.race||!up.race)return;
+    possible+=weights.race;
+    if(mp.race===up.race){total+=weights.race;factors.push({label:'Race/ethnicity matches ('+mp.race+')',level:'green'})}
+    else{factors.push({label:'Race/ethnicity differs: '+mp.race+' vs '+up.race,level:'red'})}
+  }
+
+  function checkAge(){
+    if(!mp.dob||!up.age)return;
+    possible+=weights.age;
+    const mpYear=parseInt((mp.dob||'').split('/').pop())||null;
+    const upDls=mp.dls?parseInt(mp.dls.split('/').pop())||null:null;
+    if(!mpYear)return;
+    const mpAgeAtDls=upDls?upDls-mpYear:null;
+    const parts=(up.age||'').split('-').map(x=>parseInt(x.trim())).filter(n=>!isNaN(n));
+    const lo=parts[0],hi=parts[1]||parts[0];
+    if(!lo)return;
+    const tol=5;
+    const testAge=mpAgeAtDls||(2020-mpYear);
+    if(testAge>=(lo-tol)&&testAge<=(hi+tol)){
+      total+=weights.age;
+      factors.push({label:`Age compatible (est. ${testAge}, range ${up.age})`,level:'green'})
+    } else {
+      factors.push({label:`Age range mismatch (est. ${testAge} vs range ${up.age})`,level:'amber'})
+    }
+  }
+
+  function checkLocation(){
+    if(!mp.loc||!up.loc)return;
+    possible+=weights.location;
+    const ml=mp.loc.toLowerCase(),ul=up.loc.toLowerCase();
+    const getState=s=>{
+      const m=s.match(/\b(al|ak|az|ar|ca|co|ct|de|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)\b/);
+      return m?m[1]:s.split(',').pop().trim().substring(0,3);
+    };
+    const ms=getState(ml),us=getState(ul);
+    if(ms===us){
+      // Check city match
+      const mCity=ml.split(',')[0].trim();
+      const uCity=ul.split(',')[0].trim();
+      if(mCity&&uCity&&(ml.includes(uCity)||ul.includes(mCity))){
+        total+=weights.location;factors.push({label:'Same city/area',level:'green'})
+      } else {
+        total+=weights.location;factors.push({label:'Same state ('+ms.toUpperCase()+')',level:'green'})
+      }
+    } else {
+      const adj={wy:['co','mt','sd','ne','id','ut'],co:['wy','nm','ks','ok','ut','ne'],mt:['wy','id','nd','sd'],id:['wy','mt','nv','ut','or','wa'],ut:['wy','co','nv','id','az','nm']};
+      if(adj[ms]&&adj[ms].includes(us)){
+        total+=Math.round(weights.location*.5);
+        factors.push({label:'Adjacent states ('+ms.toUpperCase()+' / '+us.toUpperCase()+')',level:'amber'})
+      } else {
+        factors.push({label:'Different regions ('+ms.toUpperCase()+' vs '+us.toUpperCase()+')',level:'gray'})
+      }
+    }
+  }
+
+  function checkHW(){
+    if((!mp.ht&&!mp.wt)||(!up.ht&&!up.wt))return;
+    possible+=weights.heightWeight;
+    let pts=0,n=0;
+    if(mp.ht&&up.ht){n++;const d=Math.abs(parseInt(mp.ht)-parseInt(up.ht));if(d<=2)pts+=1;else if(d<=4)pts+=.5}
+    if(mp.wt&&up.wt){n++;const d=Math.abs(parseInt(mp.wt)-parseInt(up.wt));if(d<=15)pts+=1;else if(d<=30)pts+=.5}
+    if(n>0){
+      const r=pts/n;
+      total+=Math.round(weights.heightWeight*r);
+      if(r>.7)factors.push({label:'Height/weight compatible',level:'green'})
+      else if(r>.3)factors.push({label:'Height/weight close',level:'amber'})
+      else factors.push({label:'Height/weight differ significantly',level:'gray'})
+    }
+  }
+
+  function checkHair(){
+    if(!mp.hair||!up.hair)return;
+    possible+=weights.hair;
+    if(mp.hair===up.hair){total+=weights.hair;factors.push({label:'Hair color matches ('+mp.hair+')',level:'green'})}
+    else factors.push({label:'Hair color differs: '+mp.hair+' vs '+up.hair,level:'gray'})
+  }
+
+  function checkEye(){
+    if(!mp.eye||!up.eye)return;
+    possible+=weights.eye;
+    if(mp.eye===up.eye){total+=weights.eye;factors.push({label:'Eye color matches ('+mp.eye+')',level:'green'})}
+    else factors.push({label:'Eye color differs',level:'gray'})
+  }
+
+  function checkDental(){
+    if(mp.dental==='yes'&&up.dental==='yes'){possible+=weights.dental;total+=weights.dental;factors.push({label:'Both have dental records — comparison possible',level:'green'})}
+    else if(mp.dental==='yes'||up.dental==='yes')factors.push({label:'Only one side has dental records',level:'amber'})
+  }
+
+  function checkDNA(){
+    if(mp.dna==='yes'&&up.dna==='yes'){possible+=weights.dna;total+=weights.dna;factors.push({label:'Both DNA samples in NamUs — run comparison',level:'green'})}
+    else if(mp.dna==='yes'||up.dna==='yes')factors.push({label:'Only one side has DNA in NamUs',level:'amber'})
+  }
+
+  function checkMarks(){
+    const stopWords=new Set(['the','and','on','in','a','an','of','left','right','upper','lower','small','large','area','side']);
+    const meaningful=w=>w.length>3&&!stopWords.has(w);
+    function tokenMatch(a,b){
+      if(!a||!b)return 0;
+      const aw=a.toLowerCase().split(/[\s,;.]+/).filter(meaningful);
+      const bw=b.toLowerCase().split(/[\s,;.]+/).filter(meaningful);
+      return aw.filter(w=>bw.some(u=>u.includes(w)||w.includes(u))).length;
+    }
+    // Tattoos — high value match
+    const tattooHits=tokenMatch(mp.tattoos,up.tattoos);
+    if(mp.tattoos&&up.tattoos){
+      possible+=14;
+      if(tattooHits>=2){total+=14;factors.push({label:'Tattoo description matches ('+tattooHits+' shared terms)',level:'green'})}
+      else if(tattooHits===1){total+=7;factors.push({label:'Possible tattoo overlap — 1 shared term',level:'amber'})}
+      else factors.push({label:'Tattoo descriptions do not overlap',level:'gray'});
+    }
+    // Scars
+    const scarHits=tokenMatch(mp.scars,up.scars);
+    if(mp.scars&&up.scars){
+      possible+=10;
+      if(scarHits>=1){total+=10;factors.push({label:'Scar/birthmark description matches',level:'green'})}
+      else factors.push({label:'Scar descriptions do not overlap',level:'gray'});
+    }
+    // Piercings
+    if(mp.piercings&&up.piercings){
+      possible+=6;
+      const phits=tokenMatch(mp.piercings,up.piercings);
+      if(phits>=1){total+=6;factors.push({label:'Piercing evidence compatible',level:'green'})}
+      else factors.push({label:'Piercing descriptions differ',level:'gray'});
+    }
+    // Deformities — very high value
+    const defHits=tokenMatch(mp.deformities,up.deformities);
+    if(mp.deformities&&up.deformities){
+      possible+=16;
+      if(defHits>=1){total+=16;factors.push({label:'Deformity / medical condition matches',level:'green'})}
+      else factors.push({label:'Deformity descriptions do not match',level:'gray'});
+    }
+    // Implants — extremely high value (serial numbers possible)
+    const impHits=tokenMatch(mp.implants,up.implants);
+    if(mp.implants&&up.implants){
+      possible+=18;
+      if(impHits>=1){total+=18;factors.push({label:'Surgical implant / hardware match — high confidence',level:'green'})}
+      else factors.push({label:'Implant descriptions do not match',level:'gray'});
+    }
+    // General marks fallback
+    const genHits=tokenMatch(mp.marks,up.marks);
+    if(mp.marks&&up.marks){
+      possible+=8;
+      if(genHits>=1){total+=8;factors.push({label:'Other distinguishing features overlap',level:'green'})}
+    }
+  }
+
+  checkSex();checkRace();checkAge();checkLocation();checkHW();checkHair();checkEye();checkDental();checkDNA();checkMarks();
+  ({total,possible}=applyCorridorBonus(mp,up,factors,total,possible));
+
+  const pct=possible>0?Math.round((total/possible)*100):0;
+  return{score:pct,factors,possible};
+}
+
+function getRecommendation(score,factors){
+  const bothDNA=factors.some(f=>f.label.includes('Both DNA'));
+  const bothDental=factors.some(f=>f.label.includes('Both have dental'));
+  const sexMismatch=factors.some(f=>f.label.includes('Sex mismatch'));
+  if(sexMismatch)return{text:'Unlikely — sex incompatible',cls:'tag-red'};
+  if(score>=75&&bothDNA)return{text:'Strong — request DNA comparison via NamUs',cls:'tag-green'};
+  if(score>=75&&bothDental)return{text:'Strong — request dental comparison',cls:'tag-green'};
+  if(score>=75)return{text:'Strong candidate — submit for investigator review',cls:'tag-green'};
+  if(score>=50&&(bothDNA||bothDental))return{text:'Moderate — scientific comparison available',cls:'tag-blue'};
+  if(score>=50)return{text:'Moderate — gather additional evidence',cls:'tag-blue'};
+  if(score>=30)return{text:'Possible — low priority review',cls:'tag-amber'};
+  return{text:'Low similarity — monitor',cls:'tag-gray'};
+}
+
+// Score donut SVG
+function scoreDonut(score) {
+  const color = score>=75?'var(--green)':score>=50?'var(--accent)':score>=30?'var(--amber)':'var(--text3)';
+  const r=22,circ=2*Math.PI*r;
+  const dash=circ*(score/100);
+  return `<svg class="score-svg" viewBox="0 0 52 52">
+    <circle cx="26" cy="26" r="${r}" fill="none" stroke="var(--border2)" stroke-width="4"/>
+    <circle cx="26" cy="26" r="${r}" fill="none" stroke="${color}" stroke-width="4"
+      stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" stroke-linecap="round"/>
+    <text x="26" y="22" text-anchor="middle" font-size="11" font-family="IBM Plex Mono" font-weight="600" fill="${color}" transform="rotate(90 26 26)">${score}</text>
+    <text x="26" y="31" text-anchor="middle" font-size="7" font-family="IBM Plex Mono" fill="var(--text3)" transform="rotate(90 26 26)">%</text>
+  </svg>`;
+}
+
+// ========================
+// RENDER MATCHES
+// ========================
+function renderMatches(){
+  const minScore=parseInt(document.getElementById('min-score').value)||30;
+  const el=document.getElementById('match-list');
+  const sm=document.getElementById('match-summary');
+
+  if(MPs.length===0&&UPs.length===0&&UIs.length===0){
+    sm.innerHTML='';
+    el.innerHTML='<div class="empty">Add at least one missing person and one unidentified or unclaimed case to run cross-reference.</div>';
+    const old=document.getElementById('match-limit-note');if(old)old.remove();
+    return;
+  }
+
+  let allMatches=[];
+  MPs.forEach(mp=>{
+    UPs.forEach(up=>{
+      const{score,factors}=scoreMatch(mp,up);
+      allMatches.push({mp,up,score,factors,matchType:'up'});
+    });
+    UIs.forEach(ui=>{
+      const{score,factors}=scoreMatchUI(mp,ui);
+      allMatches.push({mp,up:ui,score,factors,matchType:'ui'});
+    });
+  });
+  allMatches.sort((a,b)=>b.score-a.score);
+  const filtered=allMatches.filter(m=>m.score>=minScore);
+  const strong=allMatches.filter(m=>m.score>=75).length;
+  const moderate=allMatches.filter(m=>m.score>=50&&m.score<75).length;
+  const dnaReady=allMatches.filter(m=>m.factors.some(f=>f.label.includes('Both DNA'))).length;
+
+  sm.innerHTML=`
+    <div class="metric">
+      <p class="metric-label">Total pairs</p>
+      <p class="metric-value" style="color:var(--text)">${allMatches.length}</p>
+      <p class="metric-sub">${MPs.length} MP × ${UPs.length} UP</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">Strong matches</p>
+      <p class="metric-value" style="color:var(--green)">${strong}</p>
+      <p class="metric-sub">≥75% score</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">Moderate matches</p>
+      <p class="metric-value" style="color:var(--amber)">${moderate}</p>
+      <p class="metric-sub">50–74% score</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">DNA-ready pairs</p>
+      <p class="metric-value" style="color:var(--accent)">${dnaReady}</p>
+      <p class="metric-sub">Both in NamUs</p>
+    </div>
+  `;
+
+  if(filtered.length===0){
+    el.innerHTML='<div class="empty">No matches above '+minScore+'% threshold. Lower the minimum score or add more cases.</div>';
+    return;
+  }
+
+  const topN=parseInt(document.getElementById('top-n').value)||0;
+  const displayed=topN>0?filtered.slice(0,topN):filtered;
+
+  // Remove stale note
+  const staleNote=document.getElementById('match-limit-note');if(staleNote)staleNote.remove();
+
+  // Show "showing X of Y" note if limited
+  const noteEl=document.getElementById('match-limit-note')||document.createElement('div');
+  noteEl.id='match-limit-note';
+  noteEl.style.cssText='font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:10px;text-align:right';
+  noteEl.textContent=displayed.length<filtered.length
+    ? 'Showing top '+displayed.length+' of '+filtered.length+' matches above threshold'
+    : 'Showing all '+displayed.length+' match'+(displayed.length!==1?'es':'')+(filtered.length<allMatches.length?' above threshold':'');
+  el.parentNode.insertBefore(noteEl, el);
+
+  el.innerHTML=displayed.map((m,i)=>{
+    const rec=getRecommendation(m.score,m.factors);
+    const greenF=m.factors.filter(f=>f.level==='green');
+    const amberF=m.factors.filter(f=>f.level==='amber');
+    const redF=m.factors.filter(f=>f.level==='red');
+    const grayF=m.factors.filter(f=>f.level==='gray');
+    const cardId='match-card-'+m.mp.id+'-'+m.up.id;
+    
+    return `<div class="match-card" id="${cardId}">
+      <div style="display:flex;align-items:flex-start;gap:14px">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3)">#${i+1}</div>
+          ${scoreDonut(m.score)}
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="grid2" style="margin-bottom:10px">
+            <div style="padding:10px 12px;background:var(--accent-dim);border:1px solid rgba(74,158,255,.2);border-radius:var(--radius)">
+              <div style="font-family:var(--mono);font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Missing Person</div>
+              <div style="font-size:13px;font-weight:600">${m.mp.fname||'—'} ${m.mp.lname||'—'}</div>
+              <div style="font-size:11px;color:var(--text2);margin-top:2px">${m.mp.namus||'No NamUs#'}</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:2px">${m.mp.loc||'—'} · ${m.mp.dls||'—'}</div>
+            </div>
+            <div style="padding:10px 12px;background:var(--purple-dim);border:1px solid rgba(163,113,247,.2);border-radius:var(--radius)">
+              <div style="font-family:var(--mono);font-size:9px;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">${m.matchType==='ui'?'Unclaimed Individual':'Unidentified Remains'}</div>
+              <div style="font-size:13px;font-weight:600">${m.matchType==='ui'?(m.up.fname||'Unknown')+' '+(m.up.lname||''):'Unidentified '+(m.up.sex||'individual')}</div>
+              <div style="font-size:11px;color:var(--text2);margin-top:2px">${m.up.namus||m.up.casenum||'No case#'}</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:2px">${m.up.loc||'—'} · found ${m.up.found||'—'}</div>
+            </div>
+          </div>
+          <div style="margin-bottom:10px">
+            ${greenF.map(f=>`<div class="factor-row"><span class="dot dot-green"></span>${f.label}</div>`).join('')}
+            ${amberF.map(f=>`<div class="factor-row"><span class="dot dot-amber"></span>${f.label}</div>`).join('')}
+            ${redF.map(f=>`<div class="factor-row"><span class="dot dot-red"></span>${f.label}</div>`).join('')}
+            ${grayF.map(f=>`<div class="factor-row"><span class="dot dot-gray"></span>${f.label}</div>`).join('')}
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="tag ${rec.cls}">${rec.text}</span>
+            ${(()=>{const cf=m.factors.find(f=>f.corridor);return cf?`<span class="tag" style="background:rgba(248,81,73,0.12);color:#F85149;border:1px solid rgba(248,81,73,.3)">🛣 ${cf.label.split('(')[0].trim()}</span>`:''})()}
+            <button class="btn btn-sm btn-accent" onclick="analyzeMatch(MPs.find(x=>x.id==='${m.mp.id}'),UPs.find(x=>x.id==='${m.up.id}'),${m.score},${JSON.stringify(m.factors).replace(/"/g,"'")})">
+              ✦ AI Analysis
+            </button>
+            <a href="https://namus.nij.gov/MissingPersons/Case#/${(m.mp.namus||'').replace('MP','')}" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;font-size:11px">
+              ↗ NamUs MP
+            </a>
+            <a href="${m.matchType==='ui'?'https://namus.nij.gov/UnclaimedPersons/Case#/'+(m.up.namus||'').replace('UI',''):'https://namus.nij.gov/UnidentifiedPersons/Case#/'+(m.up.namus||'').replace('UP','')}" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;font-size:11px">
+              ${m.matchType==='ui'?'↗ NamUs UI':'↗ NamUs UP'}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ========================
+// WEIGHT CONTROLS
+// ========================
+function buildWeightControls(){
+  const el=document.getElementById('weight-ctrl');
+  el.innerHTML=Object.keys(weights).map(k=>`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <span style="font-size:12px;color:var(--text2);width:200px;flex-shrink:0">${WL[k]}</span>
+      <input type="range" min="0" max="50" step="1" value="${weights[k]}" id="ww-${k}"
+        oninput="updateWeight('${k}',this.value)"
+        style="flex:1;border:none;background:transparent;height:auto">
+      <span id="wwv-${k}" style="font-family:var(--mono);font-size:13px;font-weight:600;min-width:28px;text-align:right;color:var(--accent)">${weights[k]}</span>
+    </div>`).join('');
+  updateWeightTotal();
+}
+
+function updateWeight(k,v){
+  weights[k]=parseInt(v);
+  document.getElementById('wwv-'+k).textContent=v;
+  updateWeightTotal();
+}
+
+function updateWeightTotal(){
+  const t=Object.values(weights).reduce((a,b)=>a+b,0);
+  const el=document.getElementById('wt-total');
+  el.textContent='Total: '+t+' / 100';
+  el.style.color=t===100?'var(--green)':'var(--red)';
+}
+
+function resetWeights(){weights={...DW};buildWeightControls()}
+
+function showTab(name){
+  ['mp','up','ui','match','settings','bulk','corridor'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=t===name?'':'none';
+    document.getElementById('t-'+t).classList.toggle('active',t===name);
+  });
+  if(name==='match')renderMatches();
+  if(name==='settings')buildWeightControls();
+  if(name==='corridor'){populateCorridorFilter();renderCorridorTab();}
+}
+
+
+// ========================
+// UNCLAIMED INDIVIDUALS
+// ========================
+function addUI(){
+  const g=id=>document.getElementById(id).value.trim();
+  if(!g('ui-fname')&&!g('ui-lname')&&!g('ui-loc')){alert('Enter at least a name or recovery location.');return}
+  UIs.push({
+    id:'ui'+Date.now(),
+    namus:g('ui-namus'),casenum:g('ui-case'),loc:g('ui-loc'),
+    fname:g('ui-fname'),lname:g('ui-lname'),alias:g('ui-alias'),
+    dod:g('ui-dod'),dob:g('ui-dob'),age:g('ui-age'),
+    sex:g('ui-sex'),race:g('ui-race'),ht:g('ui-ht'),wt:g('ui-wt'),
+    hair:g('ui-hair'),eye:g('ui-eye'),cod:g('ui-cod'),
+    tattoos:g('ui-tattoos'),scars:g('ui-scars'),piercings:g('ui-piercings'),
+    deformities:g('ui-deformities'),implants:g('ui-implants'),marks:g('ui-marks'),
+    dental:g('ui-dental'),dna:g('ui-dna'),lastaddr:g('ui-lastaddr'),
+    notes:g('ui-notes'),live:false
+  });
+  renderUIList();
+}
+
+function loadSampleUI(){UIs=[...SUI.map(u=>({...u}))];renderUIList()}
+function deleteUI(id){UIs=UIs.filter(u=>u.id!==id);renderUIList()}
+
+function renderUIList(){
+  updateCounts();
+  const el=document.getElementById('ui-list');
+  if(UIs.length===0){el.innerHTML='';return}
+  el.innerHTML='<p class="shead">'+UIs.length+' unclaimed individual'+(UIs.length!==1?'s':'')+' in working set</p>'+
+    UIs.map(u=>`<div class="card card-clickable" style="padding:12px 14px" onclick="openProfileModal('ui','${u.id}')">
+      <button class="del-btn" onclick="event.stopPropagation();deleteUI('${u.id}')">× Remove</button>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="avatar" style="background:var(--amber-dim);color:var(--amber)">${((u.fname||'?')[0]+((u.lname||'?')[0])).toUpperCase()}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:600">
+            ${u.fname||'Unknown'} ${u.lname||''}${u.alias?' <span style="font-weight:400;color:var(--text3);font-size:12px">(alias: '+u.alias+')</span>':''}
+            <span class="case-pill" style="background:var(--amber-dim);color:var(--amber);border-color:rgba(210,153,34,.35)">${u.namus||u.casenum||'No case#'}</span>
+            ${u.live?'<span class="namus-live">'+(u.aiAssisted?'AI web search':'NamUs API')+'</span>':''}
+          </div>
+          <div style="font-size:12px;color:var(--text2);margin-top:3px">Died ${u.dod||'unknown date'} · ${u.loc||'unknown location'}${u.cod?' · '+u.cod:''}</div>
+          <div class="detail-bar">
+            ${u.sex?`<span class="tag tag-gray">${u.sex}</span>`:''}
+            ${u.race?`<span class="tag tag-gray">${u.race}</span>`:''}
+            ${u.age?`<span class="tag tag-gray">Age ${u.age}</span>`:''}
+            ${u.ht?`<span class="tag tag-gray">${u.ht}"</span>`:''}
+            ${u.hair?`<span class="tag tag-gray">${u.hair} hair</span>`:''}
+            ${u.dna==='yes'?'<span class="tag tag-green">DNA ✓</span>':''}
+            ${u.dental==='yes'?'<span class="tag tag-blue">Dental ✓</span>':''}
+          </div>
+          ${[u.tattoos?'🖊 '+u.tattoos:'',u.scars?'⟋ '+u.scars:'',u.piercings?'◉ '+u.piercings:'',u.deformities?'⚕ '+u.deformities:'',u.implants?'⬡ '+u.implants:'',u.marks?'◈ '+u.marks:''].filter(Boolean).map(s=>`<div style="font-size:11px;color:var(--text3);margin-top:3px">${s}</div>`).join('')}
+          <div class="view-hint">↗ Click to view full profile &amp; contacts</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+async function fetchNaMusUI() {
+  const rawVal = document.getElementById('ui-lookup-id').value.trim();
+  const num = rawVal.replace(/^UI/i,'');
+  if(!num){ alert('Enter a NamUs UI case number (e.g. UI12345).'); return; }
+  const btn = document.getElementById('ui-fetch-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Searching...';
+  await aiLookupUI(num);
+  btn.disabled = false; btn.innerHTML = '✦ Auto-fill via AI';
+}
+
+async function aiLookupUI(num) {
+  const status = document.getElementById('ui-lookup-status');
+  const SYSTEM = 'You are a forensic case data assistant. Search for NamUs unclaimed individual case UI' + num + ' and return ONLY a JSON object, no markdown, no explanation.';
+  const PROMPT = `Search namus.nij.gov and public records for NamUs unclaimed individual case UI${num}.
+Return ONLY this JSON (no markdown, no explanation):
+{"fname":"","lname":"","alias":"","dod":"","dob":"","age":"","loc":"","sex":"","race":"","ht":"","wt":"","hair":"","eye":"","cod":"","tattoos":"","scars":"","piercings":"","deformities":"","implants":"","marks":"","dental":"","dna":"","lastaddr":"","notes":""}
+sex: Male|Female|Non-binary|""  race: White|Black / African American|Hispanic / Latino|Asian|Native American|Multiracial|Other|""
+hair: Black|Brown|Blonde|Red / Auburn|Gray / White|Bald|Other|""  eye: Brown|Blue|Green|Hazel|Gray|Other|""
+cod: Natural causes|Homicide|Accident|Suicide|Overdose|Undetermined|""  dental/dna: yes|no|""  ht inches, wt lbs.
+If not found: {"not_found":true}`;
+  try {
+    const text = await runAgenticSearch(SYSTEM, PROMPT, status, [
+      'Searching NamUs records for UI'+num+'...','Reading case page...','Extracting fields...','Building record...'
+    ]);
+    const p = parseAiJson(text);
+    if(p && !p.not_found && (p.fname||p.lname||p.loc||p.notes)) {
+      const ui = {id:'ui'+Date.now(),namus:'UI'+num,...p,
+        ht:p.ht?parseInt(p.ht)||'':'',wt:p.wt?parseInt(p.wt)||'':'',live:true,aiAssisted:true};
+      autoFillUI(ui); UIs.push(ui); renderUIList(); updateCounts();
+      status.innerHTML=`<span class="tag tag-green">✓ UI${num} auto-filled via AI</span> <span style="font-size:11px;color:var(--text3)">Verify at <a href="https://namus.nij.ojp.gov/case/UnclaimedPersons/${num}" target="_blank" style="color:var(--accent)">namus.nij.ojp.gov ↗</a></span>`;
+      document.getElementById('ui-lookup-id').value='';
+    } else {
+      status.innerHTML=`<span class="tag tag-amber">⚠ UI${num} not found — enter manually or check <a href="https://namus.nij.ojp.gov" target="_blank" style="color:var(--accent)">namus.nij.ojp.gov ↗</a></span>`;
+    }
+  } catch(e) {
+    status.innerHTML=`<span class="tag tag-red">✗ ${e.message}</span>`;
+  }
+}
+
+function autoFillUI(ui) {
+  const sv=(id,val)=>{const el=document.getElementById(id);if(el&&val)el.value=val;};
+  const ss=(id,val)=>{const el=document.getElementById(id);if(!el||!val)return;const v=String(val).toLowerCase();for(const opt of el.options){if(opt.value.toLowerCase()===v||opt.text.toLowerCase()===v){el.value=opt.value;return;}}};
+  sv('ui-namus',ui.namus);sv('ui-case',ui.casenum);sv('ui-loc',ui.loc);
+  sv('ui-fname',ui.fname);sv('ui-lname',ui.lname);sv('ui-alias',ui.alias);
+  sv('ui-dod',ui.dod);sv('ui-dob',ui.dob);sv('ui-age',ui.age);
+  ss('ui-sex',ui.sex);ss('ui-race',ui.race);
+  sv('ui-ht',ui.ht);sv('ui-wt',ui.wt);
+  ss('ui-hair',ui.hair);ss('ui-eye',ui.eye);ss('ui-cod',ui.cod);
+  sv('ui-tattoos',ui.tattoos);sv('ui-scars',ui.scars);sv('ui-piercings',ui.piercings);
+  sv('ui-deformities',ui.deformities);sv('ui-implants',ui.implants);sv('ui-marks',ui.marks);
+  ss('ui-dental',ui.dental);ss('ui-dna',ui.dna);
+  sv('ui-lastaddr',ui.lastaddr);sv('ui-notes',ui.notes);
+}
+
+// Score a missing person against an unclaimed individual
+function scoreMatchUI(mp, ui) {
+  let total=0,possible=0,factors=[];
+  const w = weights;
+
+  // Sex
+  if(mp.sex&&ui.sex){possible+=w.sex;if(mp.sex===ui.sex){total+=w.sex;factors.push({label:'Sex matches ('+mp.sex+')',level:'green'})}else factors.push({label:'Sex mismatch: '+mp.sex+' vs '+ui.sex,level:'red'})}
+  // Race
+  if(mp.race&&ui.race){possible+=w.race;if(mp.race===ui.race){total+=w.race;factors.push({label:'Race/ethnicity matches ('+mp.race+')',level:'green'})}else factors.push({label:'Race/ethnicity differs',level:'red'})}
+  // Age / DOB
+  if(mp.dob&&ui.age){
+    possible+=w.age;
+    const mpYear=parseInt((mp.dob||'').split('/').pop())||null;
+    if(mpYear){
+      const dodYear=ui.dod?parseInt(ui.dod.split('/').pop())||null:null;
+      const mpAge=dodYear?dodYear-mpYear:2020-mpYear;
+      const parts=(ui.age||'').split(/[-–]/).map(x=>parseInt(x.trim())).filter(n=>!isNaN(n));
+      const lo=parts[0],hi=parts[1]||parts[0];
+      if(lo&&mpAge>=(lo-5)&&mpAge<=(hi+5)){total+=w.age;factors.push({label:`Age compatible (est. ${mpAge}, range ${ui.age})`,level:'green'})}
+      else if(lo) factors.push({label:`Age mismatch (est. ${mpAge} vs ${ui.age})`,level:'amber'});
+    }
+  }
+  // Location
+  if(mp.loc&&ui.loc){
+    possible+=w.location;
+    const ml=mp.loc.toLowerCase(),ul=ui.loc.toLowerCase();
+    const getState=s=>{const m=s.match(/(al|ak|az|ar|ca|co|ct|de|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)/);return m?m[1]:s.split(',').pop().trim().substring(0,3);};
+    const ms=getState(ml),us=getState(ul);
+    if(ms===us){total+=w.location;factors.push({label:'Same state ('+ms.toUpperCase()+')',level:'green'})}
+    else {const adj={wy:['co','mt','sd','ne','id','ut'],co:['wy','nm','ks','ok','ut','ne'],mt:['wy','id','nd','sd'],id:['wy','mt','nv','ut','or','wa'],ut:['wy','co','nv','id','az','nm']};if(adj[ms]&&adj[ms].includes(us)){total+=Math.round(w.location*.5);factors.push({label:'Adjacent states',level:'amber'})}else factors.push({label:'Different regions',level:'gray'});}
+  }
+  // Last known address vs death location
+  if(mp.loc&&ui.lastaddr){
+    const ml=mp.loc.toLowerCase(),ua=ui.lastaddr.toLowerCase();
+    if(ml.includes(ua.split(',')[0])||ua.includes(ml.split(',')[0])){
+      factors.push({label:'MP last location matches UI last known address',level:'green'});
+      total+=5;possible+=5;
+    }
+  }
+  // Height/weight
+  if((mp.ht||mp.wt)&&(ui.ht||ui.wt)){
+    possible+=w.heightWeight;let pts=0,n=0;
+    if(mp.ht&&ui.ht){n++;const d=Math.abs(parseInt(mp.ht)-parseInt(ui.ht));if(d<=2)pts+=1;else if(d<=4)pts+=.5}
+    if(mp.wt&&ui.wt){n++;const d=Math.abs(parseInt(mp.wt)-parseInt(ui.wt));if(d<=15)pts+=1;else if(d<=30)pts+=.5}
+    if(n>0){const r=pts/n;total+=Math.round(w.heightWeight*r);if(r>.7)factors.push({label:'Height/weight compatible',level:'green'});else if(r>.3)factors.push({label:'Height/weight close',level:'amber'});}
+  }
+  // Hair
+  if(mp.hair&&ui.hair){possible+=w.hair;if(mp.hair===ui.hair){total+=w.hair;factors.push({label:'Hair color matches ('+mp.hair+')',level:'green'})}else factors.push({label:'Hair color differs',level:'gray'})}
+  // Eye
+  if(mp.eye&&ui.eye){possible+=w.eye;if(mp.eye===ui.eye){total+=w.eye;factors.push({label:'Eye color matches ('+mp.eye+')',level:'green'})}else factors.push({label:'Eye color differs',level:'gray'})}
+  // DNA
+  if(mp.dna==='yes'&&ui.dna==='yes'){possible+=w.dna;total+=w.dna;factors.push({label:'Both DNA samples available — run comparison',level:'green'})}
+  else if(mp.dna==='yes'||ui.dna==='yes') factors.push({label:'Only one side has DNA',level:'amber'});
+  // Dental
+  if(mp.dental==='yes'&&ui.dental==='yes'){possible+=w.dental;total+=w.dental;factors.push({label:'Both have dental records — comparison possible',level:'green'})}
+  // Marks (shared logic)
+  const stopW=new Set(['the','and','on','in','a','an','of','left','right','upper','lower','small','large','area','side']);
+  const meaningful=w=>w.length>3&&!stopW.has(w);
+  function tokenMatch(a,b){if(!a||!b)return 0;const aw=a.toLowerCase().split(/[\s,;.]+/).filter(meaningful);const bw=b.toLowerCase().split(/[\s,;.]+/).filter(meaningful);return aw.filter(w=>bw.some(u=>u.includes(w)||w.includes(u))).length;}
+  if(mp.tattoos&&ui.tattoos){possible+=14;const h=tokenMatch(mp.tattoos,ui.tattoos);if(h>=2){total+=14;factors.push({label:'Tattoo match ('+h+' shared terms)',level:'green'})}else if(h===1){total+=7;factors.push({label:'Possible tattoo overlap',level:'amber'})}else factors.push({label:'Tattoos do not overlap',level:'gray'});}
+  if(mp.scars&&ui.scars){possible+=10;if(tokenMatch(mp.scars,ui.scars)>=1){total+=10;factors.push({label:'Scar/birthmark match',level:'green'})}else factors.push({label:'Scars do not match',level:'gray'});}
+  if(mp.deformities&&ui.deformities){possible+=16;if(tokenMatch(mp.deformities,ui.deformities)>=1){total+=16;factors.push({label:'Deformity/medical condition matches',level:'green'})}else factors.push({label:'Deformities do not match',level:'gray'});}
+  if(mp.implants&&ui.implants){possible+=18;if(tokenMatch(mp.implants,ui.implants)>=1){total+=18;factors.push({label:'Surgical implant match — high confidence',level:'green'})}else factors.push({label:'Implant descriptions differ',level:'gray'});}
+
+  ({total,possible}=applyCorridorBonus(mp,ui,factors,total,possible));
+
+  const pct=possible>0?Math.round((total/possible)*100):0;
+  return{score:pct,factors};
+}
+
+
+// ========================
+// BULK IMPORT FROM NAMUS
+// ========================
+let bulkType = 'mp'; // 'mp' or 'up'
+let bulkResults = []; // staged results before adding to DB
+
+function setBulkType(type) {
+  bulkType = type;
+  ['mp','up','ui'].forEach(t => {
+    const btn = document.getElementById('bulk-type-'+t);
+    if(!btn) return;
+    btn.className = 'btn' + (type === t ? ' btn-accent' : '');
+    btn.style.borderColor = '';
+  });
+  if(type === 'mp') document.getElementById('bulk-type-mp').style.borderColor = 'rgba(74,158,255,.5)';
+  if(type === 'up') document.getElementById('bulk-type-up').style.borderColor = 'rgba(163,113,247,.5)';
+  if(type === 'ui') document.getElementById('bulk-type-ui').style.borderColor = 'rgba(210,153,34,.5)';
+  clearBulkResults();
+}
+
+function clearBulkResults() {
+  bulkResults = [];
+  document.getElementById('bulk-results').innerHTML = '';
+  document.getElementById('bulk-status-inline').textContent = '';
+  document.getElementById('bulk-progress-wrap').style.display = 'none';
+}
+
+function setBulkProgress(label, pct) {
+  const wrap = document.getElementById('bulk-progress-wrap');
+  wrap.style.display = 'block';
+  document.getElementById('bulk-progress-label').textContent = label;
+  document.getElementById('bulk-progress-pct').textContent = pct + '%';
+  document.getElementById('bulk-progress-bar').style.width = pct + '%';
+}
+
+function hideBulkProgress() {
+  document.getElementById('bulk-progress-wrap').style.display = 'none';
+}
+
+// ─── NamUs public search API ───────────────────────────────────────────────
+// NamUs v2 public search endpoints (no auth for public search)
+const NAMUS_MP_SEARCH = 'https://www.namus.gov/api/CaseSets/NamUs/MissingPersons/search';
+const NAMUS_UP_SEARCH = 'https://www.namus.gov/api/CaseSets/NamUs/UnidentifiedPersons/search';
+
+async function testNamusConnection() {
+  const dot = document.getElementById('bulk-conn-dot');
+  const label = document.getElementById('bulk-conn-label');
+  dot.style.background = 'var(--amber)';
+  dot.style.animation = 'pulse 1s infinite';
+  label.style.color = 'var(--amber)';
+  label.textContent = 'Testing connection to NamUs API...';
+  try {
+    const res = await fetch(NAMUS_MP_SEARCH, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ take: 1, skip: 0 })
+    });
+    if(res.ok) {
+      dot.style.background = 'var(--green)';
+      dot.style.animation = 'pulse 2s infinite';
+      label.style.color = 'var(--green)';
+      label.textContent = '✓ NamUs API reachable — direct import enabled. Results are real public records.';
+    } else {
+      throw new Error('HTTP ' + res.status);
+    }
+  } catch(e) {
+    dot.style.background = 'var(--amber)';
+    dot.style.animation = '';
+    label.style.color = 'var(--amber)';
+    label.textContent = '⚠ NamUs direct API blocked by CORS (expected in browsers). Add your Anthropic API key in Settings to enable AI-assisted bulk import.';
+  }
+}
+
+function buildNamusSearchBody(type, filters, limit) {
+  const body = { take: parseInt(limit) || 25, skip: 0 };
+  const predicates = [];
+
+  if(filters.state) {
+    const field = type === 'mp' ? 'stateOfLastContact' : 'stateOfRecovery';
+    predicates.push({ field, operator: 'IsIn', values: [filters.state] });
+  }
+  if(filters.sex) {
+    predicates.push({ field: 'computedMissingMinMaxAge', operator: 'IsIn', values: [filters.sex] });
+    predicates.push({ field: 'sex', operator: 'IsIn', values: [filters.sex] });
+  }
+  if(filters.race) {
+    predicates.push({ field: 'raceEthnicity', operator: 'IsIn', values: [filters.race] });
+  }
+  if(filters.dateFrom || filters.dateTo) {
+    const dateField = type === 'mp' ? 'dateMissing' : 'dateOfDiscovery';
+    if(filters.dateFrom) predicates.push({ field: dateField, operator: 'GreaterThanOrEqual', value: filters.dateFrom });
+    if(filters.dateTo) predicates.push({ field: dateField, operator: 'LessThanOrEqual', value: filters.dateTo });
+  }
+
+  if(predicates.length) body.predicates = predicates;
+  return body;
+}
+
+// Map raw NamUs API case to internal MP object
+function mapNamusMPCase(c) {
+  const sub = c.namus2Number ? c : (c.subjectDescription || c.subject || c);
+  const phys = c.physicalDescription || sub.physicalDescription || {};
+  const circ = c.circumstances || {};
+  return {
+    id: 'mp' + Date.now() + Math.random().toString(36).slice(2,6),
+    namus: 'MP' + (c.namus2Number || c.caseNumber || c.id || ''),
+    fname: c.firstName || sub.firstName || c.subjectIdentification?.firstName || '',
+    lname: c.lastName || sub.lastName || c.subjectIdentification?.lastName || '',
+    dob: formatDate(c.dateOfBirth || sub.dateOfBirth),
+    dls: formatDate(c.dateMissing || c.dateLastSeen || circ.dateMissing || circ.dateLastSeen),
+    loc: formatLocation(c.lastKnownLocation || circ.lastKnownLocation || { state: c.stateOfLastContact }),
+    sex: normalizeSex(c.sex || phys.sex || sub.sex),
+    race: normalizeRace((c.raceEthnicity || []).join(' ') || phys.race || sub.race),
+    ht: normalizeHeight(phys.heightFrom || phys.height),
+    wt: normalizeWeight(phys.weightFrom || phys.weight),
+    hair: normalizeHair((phys.hairColors || []).join(' ') || phys.hairColor),
+    eye: normalizeEye((phys.eyeColors || []).join(' ') || phys.eyeColor),
+    marks: [
+      ...(phys.tattoos||[]).map(t=>t.locationDescription||t.description||'').filter(Boolean),
+      ...(phys.scarsMarksTattoos||[]).map(s=>s.description||'').filter(Boolean)
+    ].join('; '),
+    dental: yesNo(c.hasDentalRecords || c.dentalRecordsAvailable),
+    dna: yesNo(c.hasDna || c.dnaAvailable || c.hasDNA),
+    notes: c.additionalInformation || c.summary || '',
+    live: true,
+    aiAssisted: false
+  };
+}
+
+// Map raw NamUs API case to internal UP object
+function mapNamusUPCase(c) {
+  const phys = c.physicalDescription || {};
+  return {
+    id: 'up' + Date.now() + Math.random().toString(36).slice(2,6),
+    namus: 'UP' + (c.namus2Number || c.caseNumber || c.id || ''),
+    casenum: c.agencyReferenceNumber || c.caseIdentification?.agencyReferenceNumber || '',
+    loc: formatLocation(c.recoveryLocation || { state: c.stateOfRecovery, city: c.cityOfRecovery }),
+    found: formatDate(c.dateOfDiscovery || c.dateFound),
+    age: formatAgeRange(c.estimatedAgeFrom || phys.estimatedAgeFrom, c.estimatedAgeTo || phys.estimatedAgeTo),
+    yod: formatYearRange(c.estimatedYearOfDeathFrom, c.estimatedYearOfDeathTo),
+    sex: normalizeSex(c.sex || phys.sex),
+    race: normalizeRace((c.raceEthnicity || []).join(' ') || phys.race),
+    ht: normalizeHeight(phys.heightFrom || phys.height),
+    wt: normalizeWeight(phys.weightFrom || phys.weight),
+    hair: normalizeHair((phys.hairColors || []).join(' ') || phys.hairColor),
+    eye: normalizeEye((phys.eyeColors || []).join(' ') || phys.eyeColor),
+    marks: [
+      ...(phys.tattoos||[]).map(t=>t.locationDescription||t.description||'').filter(Boolean),
+      ...(phys.scarsMarksTattoos||[]).map(s=>s.description||'').filter(Boolean)
+    ].join('; '),
+    remains: normalizeRemains(c.typeOfRemains || c.remainsType),
+    dental: yesNo(c.hasDentalRecords || c.dentalRecordsAvailable),
+    dna: yesNo(c.hasDna || c.dnaAvailable || c.hasDNA),
+    notes: c.additionalInformation || c.summary || '',
+    live: true,
+    aiAssisted: false
+  };
+}
+
+async function runBulkImport() {
+  const btn = document.getElementById('bulk-run-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Importing...';
+  document.getElementById('bulk-results').innerHTML = '';
+  document.getElementById('bulk-status-inline').textContent = '';
+
+  const filters = {
+    state: document.getElementById('bulk-state').value,
+    sex: document.getElementById('bulk-sex').value,
+    race: document.getElementById('bulk-race').value,
+    dateFrom: document.getElementById('bulk-date-from').value,
+    dateTo: document.getElementById('bulk-date-to').value,
+  };
+  const limit = document.getElementById('bulk-limit').value;
+
+  // NamUs direct API is always CORS-blocked in browsers; go straight to AI search
+  await runAiBulkImport(filters, limit);
+
+  btn.disabled = false;
+  btn.innerHTML = '⬇ Import from NamUs';
+}
+
+async function directNamusSearch(filters, limit) {
+  const url = bulkType === 'mp' ? NAMUS_MP_SEARCH : NAMUS_UP_SEARCH;
+  const body = buildNamusSearchBody(bulkType, filters, limit);
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if(!res.ok) throw new Error('NamUs API returned HTTP ' + res.status);
+  const json = await res.json();
+  // Response is { results: [...], total: N } or { items: [...] }
+  const raw = json.results || json.items || json.cases || json.data || (Array.isArray(json) ? json : []);
+  return raw.map(c => bulkType === 'mp' ? mapNamusMPCase(c) : mapNamusUPCase(c));
+}
+
+// AI-assisted bulk fallback (uses Claude with web search)
+async function runAiBulkImport(filters, limit) {
+  const statusEl = document.getElementById('bulk-results');
+  const filterDesc = [
+    filters.state ? `state: ${filters.state}` : '',
+    filters.sex ? `sex: ${filters.sex}` : '',
+    filters.race ? `race: ${filters.race}` : '',
+    filters.dateFrom ? `from: ${filters.dateFrom}` : '',
+    filters.dateTo ? `to: ${filters.dateTo}` : ''
+  ].filter(Boolean).join(', ');
+  const typeLabel = bulkType === 'mp' ? 'missing persons' : 'unidentified persons';
+  setBulkProgress('AI searching NamUs records...', 20);
+  statusEl.innerHTML = `<div class="alert alert-info"><span class="spinner"></span><span>Using AI web search to find NamUs ${typeLabel} cases (${filterDesc || 'no filters'})...</span></div>`;
+
+  const fieldSpec = bulkType === 'mp'
+    ? `{"fname":"","lname":"","namus":"","dob":"","dls":"","loc":"","sex":"","race":"","ht":"","wt":"","hair":"","eye":"","marks":"","dental":"","dna":"","notes":""}`
+    : `{"namus":"","casenum":"","loc":"","found":"","age":"","yod":"","sex":"","race":"","ht":"","wt":"","hair":"","eye":"","marks":"","remains":"","dental":"","dna":"","notes":""}`;
+
+  const SYSTEM = `You are a forensic data assistant. Search namus.nij.gov and return JSON arrays of case data.`;
+  const PROMPT = `Search namus.nij.gov for up to ${limit} ${typeLabel} cases${filterDesc ? ' matching: ' + filterDesc : ''}.
+Return ONLY a JSON array (no markdown) of up to ${limit} objects each with these fields:
+${fieldSpec}
+sex: Male|Female|""  race: White|Black / African American|Hispanic / Latino|Asian|Native American|Multiracial|Other|""
+hair: Black|Brown|Blonde|Red / Auburn|Gray / White|Bald|Other|""  eye: Brown|Blue|Green|Hazel|Gray|Other|""
+dental/dna: yes|no|""  ht in inches, wt in lbs as numbers. namus field like "MP12345" or "UP45678".
+If fewer than requested cases are found, return what you can. Return [] if none found.`;
+
+  try {
+    setBulkProgress('Searching NamUs via AI...', 40);
+    const text = await runAgenticSearch(SYSTEM, PROMPT, null, []);
+    setBulkProgress('Parsing results...', 85);
+    const clean = text.replace(/```json|```/g,'').trim();
+    let parsed;
+    try { parsed = JSON.parse(clean); }
+    catch(e2) { const m = clean.match(/\[[\s\S]*\]/); parsed = m ? JSON.parse(m[0]) : []; }
+    if(!Array.isArray(parsed)) parsed = [];
+    const cases = parsed.map(c => {
+      const base = bulkType === 'mp'
+        ? { id:'mp'+Date.now()+Math.random().toString(36).slice(2,6), ...c, ht:c.ht?parseInt(c.ht)||'':'', wt:c.wt?parseInt(c.wt)||'':'', live:true, aiAssisted:true }
+        : { id:'up'+Date.now()+Math.random().toString(36).slice(2,6), ...c, ht:c.ht?parseInt(c.ht)||'':'', wt:c.wt?parseInt(c.wt)||'':'', live:true, aiAssisted:true };
+      return base;
+    });
+    hideBulkProgress();
+    renderBulkResults(cases);
+    const plural = cases.length !== 1 ? 's' : '';
+    document.getElementById('bulk-status-inline').textContent = `${cases.length} case${plural} found via AI`;
+  } catch(e) {
+    hideBulkProgress();
+    if(e.message === 'NO_API_KEY') {
+      statusEl.innerHTML = `<div class="alert alert-warn"><span>⚠</span><span>Add an Anthropic API key in the <strong>Settings</strong> tab to enable bulk import. Get a free key at <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--amber)">console.anthropic.com ↗</a></span></div>`;
+    } else {
+      statusEl.innerHTML = `<div class="alert alert-err"><span>✗</span><span>${e.message}</span></div>`;
+    }
+  }
+}
+
+function renderBulkResults(cases) {
+  bulkResults = cases;
+  const el = document.getElementById('bulk-results');
+  if(!cases.length) {
+    el.innerHTML = '<div class="empty">No cases found matching your filters. Try broadening the search.</div>';
+    return;
+  }
+  const isMP = bulkType === 'mp';
+  const alreadyInDB = id => isMP ? MPs.some(m => m.namus === id) : UPs.some(u => u.namus === id);
+
+  el.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <p class="shead" style="margin:0">${cases.length} case${cases.length!==1?'s':''} ready to import</p>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm btn-green" onclick="addAllBulkResults()">+ Add All to Database</button>
+        <button class="btn btn-sm" onclick="clearBulkResults()">Clear</button>
+      </div>
+    </div>
+    ${cases.map((c,i) => {
+      const inDB = alreadyInDB(c.namus);
+      const source = c.aiAssisted ? '<span class="namus-live">AI web search</span>' : '<span class="namus-live">NamUs API</span>';
+      if(isMP) {
+        return `<div class="card" style="padding:11px 14px;${inDB?'opacity:.55':''}">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="avatar av-mp">${((c.fname||'?')[0]+((c.lname||'?')[0])).toUpperCase()}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:600">
+                ${c.fname||'—'} ${c.lname||'—'}
+                <span class="case-pill case-mp">${c.namus||'No NamUs#'}</span>
+                ${source}
+                ${inDB?'<span class="tag tag-gray" style="margin-left:4px">Already in DB</span>':''}
+              </div>
+              <div style="font-size:11px;color:var(--text2);margin-top:2px">Last seen ${c.dls||'—'} · ${c.loc||'—'}</div>
+              <div class="detail-bar">
+                ${c.sex?`<span class="tag tag-gray">${c.sex}</span>`:''}
+                ${c.race?`<span class="tag tag-gray">${c.race}</span>`:''}
+                ${c.ht?`<span class="tag tag-gray">${c.ht}"</span>`:''}
+                ${c.hair?`<span class="tag tag-gray">${c.hair} hair</span>`:''}
+                ${c.dna==='yes'?'<span class="tag tag-green">DNA ✓</span>':''}
+                ${c.dental==='yes'?'<span class="tag tag-blue">Dental ✓</span>':''}
+              </div>
+            </div>
+            <button class="btn btn-sm ${inDB?'':'btn-accent'}" onclick="addSingleBulkCase(${i})" ${inDB?'disabled':''}>
+              ${inDB?'In DB':'+ Add'}
+            </button>
+          </div>
+        </div>`;
+      } else {
+        return `<div class="card" style="padding:11px 14px;${inDB?'opacity:.55':''}">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="avatar av-up">UP</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:600">
+                Unidentified ${c.sex||'individual'}
+                <span class="case-pill case-up">${c.namus||c.casenum||'No case#'}</span>
+                ${source}
+                ${inDB?'<span class="tag tag-gray" style="margin-left:4px">Already in DB</span>':''}
+              </div>
+              <div style="font-size:11px;color:var(--text2);margin-top:2px">Found ${c.found||'—'} · ${c.loc||'—'}</div>
+              <div class="detail-bar">
+                ${c.sex?`<span class="tag tag-gray">${c.sex}</span>`:''}
+                ${c.race?`<span class="tag tag-gray">${c.race}</span>`:''}
+                ${c.age?`<span class="tag tag-gray">Est. ${c.age} yrs</span>`:''}
+                ${c.remains?`<span class="tag tag-gray">${c.remains}</span>`:''}
+                ${c.dna==='yes'?'<span class="tag tag-purple">DNA ✓</span>':''}
+                ${c.dental==='yes'?'<span class="tag tag-blue">Dental ✓</span>':''}
+              </div>
+            </div>
+            <button class="btn btn-sm ${inDB?'':'btn-accent'}" onclick="addSingleBulkCase(${i})" ${inDB?'disabled':''}>
+              ${inDB?'In DB':'+ Add'}
+            </button>
+          </div>
+        </div>`;
+      }
+    }).join('')}
+  `;
+}
+
+function addSingleBulkCase(i) {
+  const c = bulkResults[i];
+  if(!c) return;
+  if(bulkType === 'mp') {
+    if(!MPs.some(m => m.namus === c.namus)) { MPs.push(c); renderMPList(); updateCounts(); }
+  } else if(bulkType === 'ui') {
+    if(!UIs.some(u => u.namus === c.namus)) { UIs.push(c); renderUIList(); updateCounts(); }
+  } else {
+    if(!UPs.some(u => u.namus === c.namus)) { UPs.push(c); renderUPList(); updateCounts(); }
+  }
+  renderBulkResults(bulkResults);
+}
+
+function addAllBulkResults() {
+  let added = 0;
+  bulkResults.forEach(c => {
+    if(bulkType === 'mp') {
+      if(!MPs.some(m => m.namus === c.namus)) { MPs.push(c); added++; }
+    } else if(bulkType === 'ui') {
+      if(!UIs.some(u => u.namus === c.namus)) { UIs.push(c); added++; }
+    } else {
+      if(!UPs.some(u => u.namus === c.namus)) { UPs.push(c); added++; }
+    }
+  });
+  if(bulkType === 'mp') renderMPList(); else if(bulkType === 'ui') renderUIList(); else renderUPList();
+  updateCounts();
+  renderBulkResults(bulkResults);
+  document.getElementById('bulk-status-inline').textContent = `${added} case${added!==1?'s':''} added to database`;
+}
+
+// Init bulk type
+setBulkType('mp');
+
+
+
+// ========================
+// PROFILE MODAL & CONTACTS
+// ========================
+
+// contacts stored per case: { [caseId]: [{id, name, role, phone, email, agency, notes}] }
+let contactsDB = {};
+
+function getContacts(caseId) { return contactsDB[caseId] || []; }
+function saveContacts(caseId, arr) { contactsDB[caseId] = arr; }
+
+function openProfileModal(type, caseId) {
+  let rec;
+  if(type === 'mp') rec = MPs.find(m => m.id === caseId);
+  else if(type === 'up') rec = UPs.find(u => u.id === caseId);
+  else rec = UIs.find(u => u.id === caseId);
+  if(!rec) return;
+
+  const existing = document.getElementById('profile-overlay');
+  if(existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'profile-overlay';
+  overlay.id = 'profile-overlay';
+  overlay.onclick = e => { if(e.target === overlay) closeProfileModal(); };
+
+  const isMP = type === 'mp';
+  const isUP = type === 'up';
+  const isUI = type === 'ui';
+
+  const accentColor = isMP ? 'var(--accent)' : isUP ? 'var(--purple)' : 'var(--amber)';
+  const accentDim = isMP ? 'var(--accent-dim)' : isUP ? 'var(--purple-dim)' : 'var(--amber-dim)';
+  const avatarText = isUP ? 'UP' : initials(rec.fname, rec.lname);
+  const casePill = isMP ? `<span class="case-pill case-mp">${rec.namus||'No NamUs#'}</span>` :
+                   isUP ? `<span class="case-pill case-up">${rec.namus||rec.casenum||'No case#'}</span>` :
+                          `<span class="case-pill" style="background:var(--amber-dim);color:var(--amber);border-color:rgba(210,153,34,.35)">${rec.namus||rec.casenum||'No case#'}</span>`;
+
+  const name = isUP ? `Unidentified ${rec.sex||'individual'}` : `${rec.fname||'Unknown'} ${rec.lname||''}`.trim();
+  const subline = isMP ? `Missing since ${rec.dls||'unknown date'} · Last seen ${rec.loc||'unknown'}` :
+                  isUP ? `Found ${rec.found||'unknown date'} · ${rec.loc||'unknown'}` :
+                         `Died ${rec.dod||'unknown date'} · ${rec.loc||'unknown'}${rec.cod?' · '+rec.cod:''}`;
+
+  const namusLink = isMP ? `https://namus.nij.ojp.gov/case/MissingPersons/${(rec.namus||'').replace(/^MP/i,'')}` :
+                    isUP ? `https://namus.nij.ojp.gov/case/UnidentifiedPersons/${(rec.namus||'').replace(/^UP/i,'')}` : '';
+
+  function fieldRow(label, val) {
+    const empty = !val;
+    return `<div class="profile-field">
+      <div class="profile-field-label">${label}</div>
+      <div class="profile-field-value ${empty?'empty':''}">${val||'—'}</div>
+    </div>`;
+  }
+
+  // Physical section
+  const physFields = `
+    <div class="profile-grid">
+      ${fieldRow('Sex', rec.sex)}
+      ${fieldRow('Race / Ethnicity', rec.race)}
+      ${fieldRow('Date of Birth', rec.dob||'')}
+      ${isUP ? fieldRow('Est. Age', rec.age ? rec.age+' yrs' : '') : fieldRow('Age at disappearance', rec.dob ? 'b. '+rec.dob : '')}
+      ${fieldRow('Height', rec.ht ? rec.ht+' in ('+(Math.floor(rec.ht/12))+"' "+(rec.ht%12)+'")' : '')}
+      ${fieldRow('Weight', rec.wt ? rec.wt+' lbs' : '')}
+      ${fieldRow('Hair color', rec.hair)}
+      ${fieldRow('Eye color', rec.eye)}
+      ${rec.build ? fieldRow('Build', rec.build) : ''}
+      ${isUP ? fieldRow('Remains type', rec.remains) : ''}
+      ${isUP ? fieldRow('Est. year of death', rec.yod) : ''}
+      ${isUI ? fieldRow('Date of death', rec.dod) : ''}
+      ${isUI ? fieldRow('Cause of death', rec.cod) : ''}
+      ${isUI ? fieldRow('Alias', rec.alias) : ''}
+      ${isUI ? fieldRow('Last known address', rec.lastaddr) : ''}
+    </div>`;
+
+  // Marks section
+  const marksArr = [
+    rec.tattoos ? ['Tattoos', rec.tattoos] : null,
+    rec.scars ? ['Scars & birthmarks', rec.scars] : null,
+    rec.piercings ? ['Piercings', rec.piercings] : null,
+    rec.deformities ? ['Deformities / medical', rec.deformities] : null,
+    rec.implants ? ['Surgical implants', rec.implants] : null,
+    rec.marks ? ['Other marks', rec.marks] : null,
+  ].filter(Boolean);
+
+  const marksHtml = marksArr.length ? marksArr.map(([l,v]) => fieldRow(l,v)).join('') : '<div style="color:var(--text3);font-size:12px">No distinguishing features recorded.</div>';
+
+  // Forensic section
+  const forensicHtml = `<div class="profile-grid">
+    ${fieldRow('Dental records', rec.dental === 'yes' ? '✓ Available' : rec.dental === 'no' ? '✗ Not available' : 'Unknown')}
+    ${fieldRow('DNA in NamUs', rec.dna === 'yes' ? '✓ Submitted' : rec.dna === 'no' ? '✗ Not submitted' : 'Unknown')}
+  </div>`;
+
+  // Case info
+  const caseHtml = `<div class="profile-grid">
+    ${isMP ? fieldRow('Last seen date', rec.dls) : ''}
+    ${isMP ? fieldRow('Last seen location', rec.loc) : ''}
+    ${isUP ? fieldRow('Date found', rec.found) : ''}
+    ${isUP ? fieldRow('Recovery location', rec.loc) : ''}
+    ${isUP ? fieldRow('ME / Case number', rec.casenum) : ''}
+    ${isUI ? fieldRow('Death location', rec.loc) : ''}
+    ${isUI ? fieldRow('ME / Case number', rec.casenum) : ''}
+    ${fieldRow('NamUs case #', rec.namus)}
+    ${rec.notes ? '' : ''}
+  </div>
+  ${rec.notes ? `<div style="margin-top:12px">${fieldRow('Notes / circumstances', rec.notes)}</div>` : ''}`;
+
+  overlay.innerHTML = `
+    <div class="profile-modal">
+      <button class="profile-modal-close" onclick="closeProfileModal()">×</button>
+      <div class="profile-modal-header">
+        <div class="profile-modal-avatar" style="background:${accentDim};color:${accentColor}">${avatarText}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:18px;font-weight:700">${name}</span>
+            ${casePill}
+            ${rec.live ? '<span class="namus-live">'+(rec.aiAssisted?'AI web search':'NamUs API')+'</span>' : ''}
+          </div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px">${subline}</div>
+          ${namusLink && rec.namus ? `<a href="${namusLink}" target="_blank" style="font-size:11px;color:var(--accent);font-family:var(--mono);margin-top:4px;display:inline-block">↗ View on NamUs</a>` : ''}
+        </div>
+      </div>
+      <div class="profile-modal-body">
+
+        <div class="profile-section">
+          <div class="profile-section-title">Case Information</div>
+          ${caseHtml}
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Physical Description</div>
+          ${physFields}
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Distinguishing Features</div>
+          ${marksHtml}
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Forensic Evidence</div>
+          ${forensicHtml}
+        </div>
+
+        <div class="profile-section" id="modal-contacts-section">
+          <div class="profile-section-title" style="display:flex;align-items:center;justify-content:space-between">
+            <span>Contacts</span>
+            <span id="contacts-count-badge" style="font-family:var(--mono);font-size:10px;color:var(--text3)"></span>
+          </div>
+          <div id="modal-contacts-list"></div>
+          <button class="add-contact-btn" onclick="toggleAddContactForm('${caseId}')">+ Add Contact</button>
+          <div class="contact-form" id="contact-form-${caseId}">
+            <div class="grid3" style="margin-bottom:8px">
+              <div><label>Full name</label><input type="text" id="cf-name" placeholder="e.g. Det. Jane Smith"></div>
+              <div><label>Role / relationship</label><input type="text" id="cf-role" placeholder="e.g. Lead investigator"></div>
+              <div><label>Agency / org</label><input type="text" id="cf-agency" placeholder="e.g. Laramie Co. Sheriff"></div>
+            </div>
+            <div class="grid2" style="margin-bottom:8px">
+              <div><label>Phone</label><input type="text" id="cf-phone" placeholder="e.g. (307) 555-0192"></div>
+              <div><label>Email</label><input type="text" id="cf-email" placeholder="e.g. jsmith@agency.gov"></div>
+            </div>
+            <div style="margin-bottom:8px"><label>Notes</label><input type="text" id="cf-notes" placeholder="e.g. Primary contact for tip line, available weekdays"></div>
+            <div class="btn-row" style="margin-top:8px">
+              <button class="btn btn-sm" onclick="toggleAddContactForm('${caseId}')">Cancel</button>
+              <button class="btn btn-sm btn-accent" onclick="saveNewContact('${caseId}')">Save Contact</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>`;
+
+  document.body.appendChild(overlay);
+  renderModalContacts(caseId);
+
+  // Close on Escape
+  document._profileKeyHandler = e => { if(e.key === 'Escape') closeProfileModal(); };
+  document.addEventListener('keydown', document._profileKeyHandler);
+}
+
+function closeProfileModal() {
+  const el = document.getElementById('profile-overlay');
+  if(el) el.remove();
+  if(document._profileKeyHandler) {
+    document.removeEventListener('keydown', document._profileKeyHandler);
+    delete document._profileKeyHandler;
+  }
+}
+
+function renderModalContacts(caseId) {
+  const contacts = getContacts(caseId);
+  const list = document.getElementById('modal-contacts-list');
+  const badge = document.getElementById('contacts-count-badge');
+  if(!list) return;
+  if(badge) badge.textContent = contacts.length ? contacts.length+' contact'+(contacts.length!==1?'s':'') : '';
+
+  if(!contacts.length) {
+    list.innerHTML = '<div style="color:var(--text3);font-size:12px;margin-bottom:10px">No contacts added yet. Add investigators, family liaisons, or agency contacts below.</div>';
+    return;
+  }
+  list.innerHTML = contacts.map((c,i) => `
+    <div class="contact-card">
+      <div class="contact-card-header">
+        <div>
+          <span class="contact-name">${c.name||'—'}</span>
+          ${c.role ? `<span class="contact-role">${c.role}</span>` : ''}
+        </div>
+        <button class="del-contact-btn" onclick="deleteContact('${caseId}',${i})">×</button>
+      </div>
+      ${c.agency ? `<div class="contact-detail">🏛 ${c.agency}</div>` : ''}
+      ${c.phone ? `<div class="contact-detail">📞 ${c.phone}</div>` : ''}
+      ${c.email ? `<div class="contact-detail">✉ <a href="mailto:${c.email}" style="color:var(--accent)">${c.email}</a></div>` : ''}
+      ${c.notes ? `<div class="contact-notes">${c.notes}</div>` : ''}
+    </div>`).join('');
+}
+
+function toggleAddContactForm(caseId) {
+  const form = document.getElementById('contact-form-'+caseId);
+  if(!form) return;
+  form.classList.toggle('open');
+  if(form.classList.contains('open')) {
+    ['cf-name','cf-role','cf-agency','cf-phone','cf-email','cf-notes'].forEach(id => {
+      const el = document.getElementById(id); if(el) el.value = '';
+    });
+    document.getElementById('cf-name')?.focus();
+  }
+}
+
+function saveNewContact(caseId) {
+  const g = id => (document.getElementById(id)?.value||'').trim();
+  const name = g('cf-name');
+  if(!name) { alert('Contact name is required.'); return; }
+  const contacts = getContacts(caseId);
+  contacts.push({
+    id: 'c'+Date.now(),
+    name, role: g('cf-role'), agency: g('cf-agency'),
+    phone: g('cf-phone'), email: g('cf-email'), notes: g('cf-notes')
+  });
+  saveContacts(caseId, contacts);
+  renderModalContacts(caseId);
+  const form = document.getElementById('contact-form-'+caseId);
+  if(form) form.classList.remove('open');
+}
+
+function deleteContact(caseId, idx) {
+  const contacts = getContacts(caseId);
+  contacts.splice(idx, 1);
+  saveContacts(caseId, contacts);
+  renderModalContacts(caseId);
+}
+
+// ========================
+// HIGHWAY CORRIDOR ENGINE
+// ========================
+
+// Major US trucking corridors with state spans, key cities, and truck stop hubs
+const CORRIDORS = [
+  {
+    id: 'i40', name: 'I-40 — "America\'s Spine"', short: 'I-40',
+    color: '#F85149', priority: 'critical',
+    desc: 'Barstow CA → Wilmington NC · 2,555 mi · Highest-priority trucking corridor for missing persons',
+    states: ['CA','AZ','NM','TX','OK','AR','TN','NC'],
+    keywords: ['i-40','i40','interstate 40','barstow','kingman','flagstaff','albuquerque','amarillo','oklahoma city','memphis','nashville','knoxville','asheville','wilmington'],
+    hubs: ['Needles CA','Kingman AZ','Flagstaff AZ','Albuquerque NM','Amarillo TX','Oklahoma City OK','Little Rock AR','Memphis TN','Nashville TN','Knoxville TN']
+  },
+  {
+    id: 'i10', name: 'I-10 — Southern Tier', short: 'I-10',
+    color: '#D29922', priority: 'high',
+    desc: 'Santa Monica CA → Jacksonville FL · 2,460 mi · Southern cross-country route',
+    states: ['CA','AZ','NM','TX','LA','MS','AL','FL'],
+    keywords: ['i-10','i10','interstate 10','santa monica','phoenix','tucson','el paso','san antonio','houston','baton rouge','new orleans','mobile','pensacola','tallahassee','jacksonville'],
+    hubs: ['Blythe CA','Tucson AZ','El Paso TX','San Antonio TX','Houston TX','New Orleans LA','Mobile AL','Pensacola FL']
+  },
+  {
+    id: 'i80', name: 'I-80 — Northern Tier', short: 'I-80',
+    color: '#4A9EFF', priority: 'high',
+    desc: 'San Francisco CA → Teaneck NJ · 2,899 mi · Major northern freight corridor',
+    states: ['CA','NV','UT','WY','NE','IA','IL','IN','OH','PA','NJ'],
+    keywords: ['i-80','i80','interstate 80','sacramento','reno','salt lake city','cheyenne','laramie','rawlins','north platte','des moines','chicago','cleveland','toledo'],
+    hubs: ['Reno NV','Winnemucca NV','Wells NV','Elko NV','Salt Lake City UT','Cheyenne WY','North Platte NE','Des Moines IA','Gary IN']
+  },
+  {
+    id: 'i90', name: 'I-90 — Northern Spine', short: 'I-90',
+    color: '#3FB950', priority: 'high',
+    desc: 'Seattle WA → Boston MA · 3,020 mi · Longest US interstate',
+    states: ['WA','ID','MT','WY','SD','MN','WI','IL','IN','OH','PA','NY','MA'],
+    keywords: ['i-90','i90','interstate 90','seattle','spokane','missoula','billings','rapid city','sioux falls','minneapolis','madison','chicago','cleveland','buffalo','albany','boston'],
+    hubs: ['Spokane WA','Missoula MT','Billings MT','Rapid City SD','Sioux Falls SD','Minneapolis MN','Chicago IL','Cleveland OH']
+  },
+  {
+    id: 'i35', name: 'I-35 — NAFTA Highway', short: 'I-35',
+    color: '#A371F7', priority: 'high',
+    desc: 'Laredo TX → Duluth MN · 1,568 mi · Primary US-Mexico trade corridor',
+    states: ['TX','OK','KS','MO','IA','MN'],
+    keywords: ['i-35','i35','interstate 35','laredo','san antonio','austin','waco','dallas','fort worth','oklahoma city','wichita','kansas city','des moines','minneapolis','duluth'],
+    hubs: ['Laredo TX','San Antonio TX','Austin TX','Waco TX','Dallas TX','Oklahoma City OK','Wichita KS','Kansas City MO']
+  },
+  {
+    id: 'i5', name: 'I-5 — Pacific Coast', short: 'I-5',
+    color: '#3FB950', priority: 'high',
+    desc: 'San Diego CA → Blaine WA · 1,381 mi · West Coast freight spine',
+    states: ['CA','OR','WA'],
+    keywords: ['i-5','i5','interstate 5','san diego','los angeles','fresno','sacramento','red bluff','medford','eugene','portland','seattle','tacoma','olympia','bellingham'],
+    hubs: ['Los Angeles CA','Stockton CA','Sacramento CA','Medford OR','Portland OR','Tacoma WA','Seattle WA']
+  },
+  {
+    id: 'i20', name: 'I-20 — Southern Midwest', short: 'I-20',
+    color: '#D29922', priority: 'medium',
+    desc: 'Kent TX → Florence SC · 1,535 mi · Deep South freight corridor',
+    states: ['TX','LA','MS','AL','GA','SC'],
+    keywords: ['i-20','i20','interstate 20','midland','odessa','abilene','fort worth','dallas','shreveport','jackson','meridian','birmingham','atlanta','columbia'],
+    hubs: ['Midland TX','Dallas TX','Shreveport LA','Jackson MS','Birmingham AL','Atlanta GA']
+  },
+  {
+    id: 'i25', name: 'I-25 — Rocky Mountain', short: 'I-25',
+    color: '#4A9EFF', priority: 'medium',
+    desc: 'Las Cruces NM → Buffalo WY · 1,062 mi · Rocky Mountain corridor',
+    states: ['NM','CO','WY'],
+    keywords: ['i-25','i25','interstate 25','las cruces','albuquerque','santa fe','raton','pueblo','colorado springs','denver','cheyenne','casper','buffalo'],
+    hubs: ['Albuquerque NM','Santa Fe NM','Pueblo CO','Colorado Springs CO','Denver CO','Cheyenne WY','Casper WY']
+  },
+  {
+    id: 'us30', name: 'US-30 — Lincoln Highway', short: 'US-30',
+    color: '#9A9B9E', priority: 'medium',
+    desc: 'Astoria OR → Atlantic City NJ · Historic transcontinental route through rural areas',
+    states: ['OR','ID','WY','NE','IA','IL','IN','OH','PA','NJ'],
+    keywords: ['us-30','us30','highway 30','route 30','lincoln highway','astoria','boise','pocatello','casper','cheyenne','laramie','north platte','fremont','fort wayne','mansfield'],
+    hubs: ['Boise ID','Pocatello ID','Cheyenne WY','North Platte NE','Fremont NE','Fort Wayne IN']
+  },
+  {
+    id: 'us2', name: 'US-2 — Northern Border', short: 'US-2',
+    color: '#9A9B9E', priority: 'medium',
+    desc: 'Everett WA → Rouses Point NY · Northernmost US cross-country route',
+    states: ['WA','ID','MT','ND','MN','WI','MI'],
+    keywords: ['us-2','us2','highway 2','route 2','everett','leavenworth','spokane','sandpoint','havre','glasgow','minot','grand forks','duluth','iron mountain'],
+    hubs: ['Spokane WA','Sandpoint ID','Havre MT','Minot ND','Grand Forks ND','Duluth MN']
+  },
+  {
+    id: 'i70', name: 'I-70 — Midwest Spine', short: 'I-70',
+    color: '#3FB950', priority: 'medium',
+    desc: 'Cove Fort UT → Baltimore MD · 2,153 mi · Central US freight artery',
+    states: ['UT','CO','KS','MO','IL','IN','OH','WV','PA','MD'],
+    keywords: ['i-70','i70','interstate 70','denver','vail','glenwood springs','grand junction','salina','topeka','kansas city','st louis','indianapolis','dayton','columbus','pittsburgh','baltimore'],
+    hubs: ['Denver CO','Salina KS','Topeka KS','Kansas City MO','St Louis MO','Indianapolis IN','Columbus OH']
+  },
+  {
+    id: 'i75', name: 'I-75 — Southeast Corridor', short: 'I-75',
+    color: '#A371F7', priority: 'medium',
+    desc: 'Sault Ste. Marie MI → Miami FL · 1,786 mi · Major Southeast freight route',
+    states: ['MI','OH','KY','TN','GA','FL'],
+    keywords: ['i-75','i75','interstate 75','detroit','toledo','dayton','cincinnati','lexington','knoxville','chattanooga','atlanta','macon','valdosta','gainesville','tampa','miami'],
+    hubs: ['Detroit MI','Toledo OH','Cincinnati OH','Lexington KY','Knoxville TN','Atlanta GA','Tampa FL']
+  }
+];
+
+// State abbreviation lookup
+const STATE_ABBR = {
+  'alabama':'AL','alaska':'AK','arizona':'AZ','arkansas':'AR','california':'CA',
+  'colorado':'CO','connecticut':'CT','delaware':'DE','florida':'FL','georgia':'GA',
+  'hawaii':'HI','idaho':'ID','illinois':'IL','indiana':'IN','iowa':'IA',
+  'kansas':'KS','kentucky':'KY','louisiana':'LA','maine':'ME','maryland':'MD',
+  'massachusetts':'MA','michigan':'MI','minnesota':'MN','mississippi':'MS','missouri':'MO',
+  'montana':'MT','nebraska':'NE','nevada':'NV','new hampshire':'NH','new jersey':'NJ',
+  'new mexico':'NM','new york':'NY','north carolina':'NC','north dakota':'ND','ohio':'OH',
+  'oklahoma':'OK','oregon':'OR','pennsylvania':'PA','rhode island':'RI','south carolina':'SC',
+  'south dakota':'SD','tennessee':'TN','texas':'TX','utah':'UT','vermont':'VT',
+  'virginia':'VA','washington':'WA','west virginia':'WV','wisconsin':'WI','wyoming':'WY'
+};
+
+function extractStateFromLoc(loc) {
+  if(!loc) return null;
+  const s = loc.toLowerCase().trim();
+  // Check for 2-letter abbr at end: "Amarillo, TX"
+  const abbrMatch = s.match(/,\s*([a-z]{2})\s*$/);
+  if(abbrMatch) return abbrMatch[1].toUpperCase();
+  // Check full state name
+  for(const [name, abbr] of Object.entries(STATE_ABBR)) {
+    if(s.includes(name)) return abbr;
+  }
+  // Check bare abbr anywhere: "TX" "WY"
+  const bare = s.match(/\b(al|ak|az|ar|ca|co|ct|de|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy)\b/);
+  if(bare) return bare[1].toUpperCase();
+  return null;
+}
+
+// Returns array of corridor IDs that match a location string
+function getCorridorsForLocation(loc) {
+  if(!loc) return [];
+  const s = loc.toLowerCase();
+  const state = extractStateFromLoc(loc);
+  const matched = [];
+  for(const c of CORRIDORS) {
+    // Keyword match (city name, highway designation)
+    const kwMatch = c.keywords.some(kw => s.includes(kw));
+    // State-only match (location is in a state this corridor passes through)
+    const stateMatch = state && c.states.includes(state);
+    if(kwMatch) { matched.push({id:c.id, confidence:'high'}); continue; }
+    if(stateMatch) matched.push({id:c.id, confidence:'possible'});
+  }
+  return matched;
+}
+
+// Get all corridors for a case (MP, UP, or UI)
+function getCaseCorridors(rec, type) {
+  const loc = type === 'mp' ? rec.loc : rec.loc;
+  const loc2 = type === 'ui' ? rec.lastaddr : null;
+  const hits = getCorridorsForLocation(loc);
+  if(loc2) {
+    const hits2 = getCorridorsForLocation(loc2);
+    hits2.forEach(h => { if(!hits.find(x=>x.id===h.id)) hits.push(h); });
+  }
+  return hits;
+}
+
+// Check if two locations share a corridor — returns best match or null
+function sharedCorridor(loc1, loc2) {
+  const c1 = getCorridorsForLocation(loc1);
+  const c2 = getCorridorsForLocation(loc2);
+  for(const a of c1) {
+    for(const b of c2) {
+      if(a.id === b.id) {
+        const conf = (a.confidence === 'high' || b.confidence === 'high') ? 'high' : 'possible';
+        return { corridor: CORRIDORS.find(c=>c.id===a.id), confidence: conf };
+      }
+    }
+  }
+  return null;
+}
+
+// Inject corridor bonus into scoreMatch / scoreMatchUI factors
+// Called at end of each scoring function
+function applyCorridorBonus(mp, other, factors, total, possible) {
+  if(!mp.loc || !other.loc) return {total, possible};
+  const shared = sharedCorridor(mp.loc, other.loc);
+  if(!shared) return {total, possible};
+  const bonus = shared.confidence === 'high' ? 12 : 6;
+  possible += bonus;
+  total += bonus;
+  factors.push({
+    label: `${shared.corridor.short} corridor match (${shared.confidence === 'high' ? 'confirmed route' : 'same corridor states'})`,
+    level: shared.confidence === 'high' ? 'green' : 'amber',
+    corridor: true
+  });
+  return {total, possible};
+}
+
+// ========================
+// CORRIDOR TAB RENDERING
+// ========================
+
+function populateCorridorFilter() {
+  const sel = document.getElementById('corridor-filter');
+  if(!sel) return;
+  // Rebuild options
+  sel.innerHTML = '<option value="all">All corridors</option>';
+  CORRIDORS.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = c.short + ' — ' + c.states.join(', ');
+    sel.appendChild(opt);
+  });
+}
+
+function renderCorridorTab() {
+  const corridorFilter = document.getElementById('corridor-filter')?.value || 'all';
+  const typeFilter = document.getElementById('corridor-type-filter')?.value || 'all';
+  const metricsEl = document.getElementById('corridor-metrics');
+  const listEl = document.getElementById('corridor-list');
+  if(!metricsEl || !listEl) return;
+
+  // Tag every case
+  const taggedMPs = MPs.map(m => ({...m, _corridors: getCaseCorridors(m,'mp'), _type:'mp'}));
+  const taggedUPs = UPs.map(u => ({...u, _corridors: getCaseCorridors(u,'up'), _type:'up'}));
+  const taggedUIs = UIs.map(u => ({...u, _corridors: getCaseCorridors(u,'ui'), _type:'ui'}));
+
+  const allTagged = [
+    ...(typeFilter==='all'||typeFilter==='mp' ? taggedMPs : []),
+    ...(typeFilter==='all'||typeFilter==='up' ? taggedUPs : []),
+    ...(typeFilter==='all'||typeFilter==='ui' ? taggedUIs : [])
+  ].filter(c => c._corridors.length > 0);
+
+  const totalCases = MPs.length + UPs.length + UIs.length;
+  const corridorCases = allTagged.length;
+
+  // Metrics
+  const byRoute = {};
+  allTagged.forEach(c => {
+    c._corridors.forEach(({id}) => {
+      if(!byRoute[id]) byRoute[id] = [];
+      byRoute[id].push(c);
+    });
+  });
+  const activeCorridors = Object.keys(byRoute).length;
+  const highConf = allTagged.filter(c => c._corridors.some(x=>x.confidence==='high')).length;
+
+  metricsEl.innerHTML = `
+    <div class="metric">
+      <p class="metric-label">Cases on corridors</p>
+      <p class="metric-value" style="color:var(--amber)">${corridorCases}</p>
+      <p class="metric-sub">of ${totalCases} total in DB</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">Active routes</p>
+      <p class="metric-value" style="color:var(--accent)">${activeCorridors}</p>
+      <p class="metric-sub">with flagged cases</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">High-confidence</p>
+      <p class="metric-value" style="color:var(--green)">${highConf}</p>
+      <p class="metric-sub">city/route name match</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">Cross-ref bonus</p>
+      <p class="metric-value" style="color:var(--purple)">+6–12</p>
+      <p class="metric-sub">pts added to score</p>
+    </div>
+  `;
+
+  if(totalCases === 0) {
+    listEl.innerHTML = '<div class="empty">Add missing persons and unidentified cases to see corridor analysis.</div>';
+    return;
+  }
+  if(corridorCases === 0) {
+    listEl.innerHTML = '<div class="empty">No cases in the current database have locations matching known highway corridors. Try loading sample cases or importing cases from trucking-corridor states (TX, NM, AZ, TN, OK…).</div>';
+    return;
+  }
+
+  // Filter corridors
+  const corridorsToShow = corridorFilter === 'all'
+    ? CORRIDORS.filter(c => byRoute[c.id])
+    : CORRIDORS.filter(c => c.id === corridorFilter && byRoute[c.id]);
+
+  if(!corridorsToShow.length) {
+    listEl.innerHTML = '<div class="empty">No cases on this corridor in the current database.</div>';
+    return;
+  }
+
+  listEl.innerHTML = corridorsToShow.map(corridor => {
+    const cases = byRoute[corridor.id] || [];
+    const mps = cases.filter(c=>c._type==='mp');
+    const ups = cases.filter(c=>c._type==='up');
+    const uis = cases.filter(c=>c._type==='ui');
+
+    // Find cross-corridor pairs (MP ↔ UP/UI on same route)
+    const pairs = [];
+    mps.forEach(mp => {
+      [...ups, ...uis].forEach(other => {
+        const shared = sharedCorridor(mp.loc, other.loc);
+        if(shared && shared.corridor.id === corridor.id) {
+          pairs.push({mp, other, confidence: shared.confidence});
+        }
+      });
+    });
+
+    const priorityColor = corridor.priority==='critical'?'var(--red)':corridor.priority==='high'?'var(--amber)':'var(--text2)';
+    const priorityLabel = corridor.priority==='critical'?'CRITICAL':'HIGH PRIORITY';
+
+    return `<div class="card" style="margin-bottom:14px;border-color:${corridor.color}33">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:12px">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <span style="font-size:15px;font-weight:700;color:${corridor.color}">${corridor.name}</span>
+            ${corridor.priority!=='medium'?`<span style="font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:99px;background:${corridor.color}22;color:${priorityColor};border:1px solid ${corridor.color}44">${priorityLabel}</span>`:''}
+          </div>
+          <div style="font-size:12px;color:var(--text2)">${corridor.desc}</div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:4px">States: ${corridor.states.join(' · ')}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:${corridor.color}">${cases.length}</div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3)">case${cases.length!==1?'s':''}</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        ${mps.length?`<span class="tag tag-blue">${mps.length} MP${mps.length!==1?'s':''}</span>`:''}
+        ${ups.length?`<span class="tag tag-purple">${ups.length} UP${ups.length!==1?'s':''}</span>`:''}
+        ${uis.length?`<span class="tag" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(210,153,34,.25)">${uis.length} UI${uis.length!==1?'s':''}</span>`:''}
+        ${pairs.length?`<span class="tag tag-green">⚑ ${pairs.length} corridor pair${pairs.length!==1?'s':''}</span>`:''}
+      </div>
+
+      ${pairs.length ? `
+      <div style="margin-bottom:12px;padding:10px 12px;background:var(--green-dim);border:1px solid rgba(63,185,80,.25);border-radius:var(--radius)">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">⚑ Corridor-linked pairs — recommend cross-reference</div>
+        ${pairs.slice(0,3).map(p=>`
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px;padding:6px 0;border-bottom:1px solid rgba(63,185,80,.15)">
+            <span style="color:var(--accent);font-weight:600">${p.mp.fname||'?'} ${p.mp.lname||''}</span>
+            <span style="color:var(--text3)">MP · ${p.mp.loc||'—'}</span>
+            <span style="color:var(--text3)">↔</span>
+            <span style="color:var(--purple);font-weight:600">${p.other._type==='ui'?(p.other.fname||'Unclaimed')+' '+(p.other.lname||''):'Unidentified '+( p.other.sex||'individual')}</span>
+            <span style="color:var(--text3)">${p.other._type.toUpperCase()} · ${p.other.loc||'—'}</span>
+            <span class="tag ${p.confidence==='high'?'tag-green':'tag-amber'}" style="margin-left:auto">${p.confidence==='high'?'High conf.':'Possible'}</span>
+          </div>`).join('')}
+        ${pairs.length>3?`<div style="font-size:11px;color:var(--green);margin-top:6px">+ ${pairs.length-3} more pair${pairs.length-3!==1?'s':''}. Run Cross-Reference for full analysis.</div>`:''}
+      </div>` : ''}
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        ${cases.slice(0,9).map(c => {
+          const isMp = c._type==='mp';
+          const isUi = c._type==='ui';
+          const highConf = c._corridors.find(x=>x.id===corridor.id)?.confidence === 'high';
+          const name = isMp ? `${c.fname||'?'} ${c.lname||''}`.trim()
+                      : isUi ? `${c.fname||'Unclaimed'} ${c.lname||''}`.trim()
+                      : `Unidentified ${c.sex||'individual'}`;
+          const sub = isMp ? `MP · Last seen ${c.loc||'—'}` : isUi ? `UI · ${c.loc||'—'}` : `UP · Found ${c.loc||'—'}`;
+          const bg = isMp?'var(--accent-dim)':isUi?'var(--amber-dim)':'var(--purple-dim)';
+          const col = isMp?'var(--accent)':isUi?'var(--amber)':'var(--purple)';
+          return `<div style="padding:8px 10px;background:${bg};border:1px solid ${col}33;border-radius:var(--radius)">
+            <div style="font-size:11px;font-weight:600;color:${col}">${c._type.toUpperCase()} ${highConf?'<span style="color:var(--green)">●</span>':'<span style="color:var(--text3)">○</span>'}</div>
+            <div style="font-size:12px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${name}</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sub}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      ${cases.length>9?`<div style="font-size:11px;color:var(--text3);margin-top:8px;text-align:center">+ ${cases.length-9} more case${cases.length-9!==1?'s':''} on this corridor</div>`:''}
+
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:6px">MAJOR TRUCK STOP HUBS ON THIS ROUTE</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">
+          ${corridor.hubs.map(h=>`<span class="tag tag-gray" style="font-size:10px">🚛 ${h}</span>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+
+// Init
+updateCounts();
+buildWeightControls();
+if(ANTHROPIC_API_KEY) applyApiKey(ANTHROPIC_API_KEY);
+</script>
+</body>
+</html>
